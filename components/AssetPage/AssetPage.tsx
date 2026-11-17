@@ -282,7 +282,7 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
               ) : null
             ) : data.type === 0 ? (
               showWebGL ? (
-                <PanoViewer assetID={assetID} />
+                <PanoViewer assetID={assetID} files={files} />
               ) : null
             ) : (
               <ErrorBoundary>
