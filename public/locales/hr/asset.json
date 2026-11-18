@@ -27,9 +27,9 @@
   "downloads-pd": "dnevno",
   "early-access": {
     "already-patron": "Već ste pokrovitelj? <loginLink>Prijava</loginLink>.",
-    "donate-access": "Donirajte 3 USD da biste ga odmah preuzeli, zajedno s {{numEaAssets, number}} drugim resursima za rani pristup.",
+    "donate-access": "Donirajte 3 USD putem Patreona kako biste odmah preuzeli ovaj resurs, kao i još {{numEaAssets, number}} drugih dostupnih resursa putem ranog pristupa.",
     "get-access": "Ostvarite rani pristup",
-    "release-date": "Ova imovina bit će objavljena:<br/> <strong>{{scheduleText}}</strong>",
+    "release-date": "Ovaj će resurs biti objavljen:<br/> <strong>{{scheduleText}}</strong>",
     "title": "Uskoro!"
   },
   "formats": {
@@ -61,15 +61,15 @@
   },
   "user-renders": "Korisnički prikazi:",
   "vaulted": {
-    "about": "Oko",
-    "access-now": "Pristupite sada",
+    "about": "O resursu",
+    "access-now": "Pristupi odmah",
     "already-patron": "Već ste pokrovitelj? <loginLink>Prijava</loginLink>.",
-    "donate-access": "Donirajte 3 dolara na Patreonu kako biste ga preuzeli, zajedno s {{totalVaultedAssets, number}} drugim trezorskim datotekama.",
+    "donate-access": "Donirajte 3 USD putem Patreona kako biste preuzeli ovaj resurs, kao i još {{totalVaultedAssets, number}} drugih resursa iz Vaultova.",
     "locked-in": "Ova imovina je zaključana u <vaultLink>trezor {{vault}}</vaultLink>.",
     "locked-in-upcoming": "Ovaj resurs dio je nadolazećeg Vaulta.",
-    "patrons-needed": "Kada dobijemo još {{remaining, number}} korisnika, bit će besplatno dostupno svima.",
+    "patrons-needed": "Kada nam se pridruži još {{remaining, number}} korisnika, ovaj će resurs postati besplatno dostupan svima.",
     "released-upcoming": "Kada se Vault kojem pripada otključa",
-    "title": "Trezorska imovina",
+    "title": "Resurs u Vaultu",
     "upcoming-goal": "Još uvijek radimo na ovom Vaultu, ali kada bude spreman, postavit ćemo cilj financiranja na Patreonu kako bi mogao postati besplatno dostupan svima."
   },
   "wide": "širok",
