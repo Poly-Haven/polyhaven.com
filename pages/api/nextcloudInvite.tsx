@@ -1,6 +1,7 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
 import { XMLParser } from 'fast-xml-parser'
+import { isEmail } from 'validator'
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -11,6 +12,13 @@ const Route = async (req, res) => {
     res.status(403).json({
       error: '403',
       message: 'UIDs do not match.',
+    })
+    return
+  }
+  if (typeof data.email !== 'string' || !isEmail(data.email)) {
+    res.status(400).json({
+      error: '400',
+      message: 'Invalid email address.',
     })
     return
   }
@@ -40,6 +48,15 @@ const Route = async (req, res) => {
     return
   }
 
+  // Same gate the account page applies, enforced here since the browser can skip it.
+  if (returnData['status'] !== 'active_patron' || !returnData['rewards']?.includes('Offline Access')) {
+    res.status(403).json({
+      error: 403,
+      message: 'Your current tier does not include Offline Access.',
+    })
+    return
+  }
+
   if (returnData['invite_sent']) {
     res.status(403).json({
       error: 403,
@@ -60,7 +77,13 @@ const Route = async (req, res) => {
         'Basic ' + Buffer.from(process.env.NEXTCLOUD_USER + ':' + process.env.NEXTCLOUD_PASS).toString('base64'),
       'OCS-APIRequest': 'true',
     },
-    body: `userid=${data.email}&email=${data.email}&quota=1B&groups[]=patrons`,
+    // Encoded, or an & in the email adds parameters (e.g. groups[]=admin) to a call made with admin credentials.
+    body: new URLSearchParams([
+      ['userid', data.email],
+      ['email', data.email],
+      ['quota', '1B'],
+      ['groups[]', 'patrons'],
+    ]).toString(),
   })
     .then((res) => res.text())
     .then((resdata) => {
