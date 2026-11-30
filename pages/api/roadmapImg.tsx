@@ -75,6 +75,32 @@ export default async function handler(req: NextRequest) {
 
     const numPatronsToGo = milestones[highestAchievedGoalIndex + 1].target - numPatrons
 
+    // Labels alternate above/below the bar, each joined to its dot by a diagonal leader. Neighbours
+    // on the same side can still collide when milestones are close together (especially in the
+    // narrower light image), so working right to left, push a label further left of its dot -
+    // flattening its leader - until it clears the next label along. Satori can't measure text for
+    // us, so widths are estimated (Noto Sans at 16px measures ~8-8.9px/char; round up).
+    const shownMilestones = milestones.slice(1).filter((m, i) => !m.achieved || highestAchievedGoalIndex === i + 1)
+    const barWidth = width - 2 * 10 - 2 * 3 // root padding, bar border
+    const leaderRise = 50 // dot centre to label centre, vertically
+    const defaultLeaderRun = 43 // dot centre to label's right edge, horizontally
+    const labelGap = 14
+    const leaderRun: number[] = shownMilestones.map(() => defaultLeaderRun)
+    for (const side of [0, 1]) {
+      let next: { x: number; run: number; textWidth: number } | null = null
+      for (let i = shownMilestones.length - 1; i >= 0; i--) {
+        const m = shownMilestones[i]
+        if (i % 2 !== side || m.text === '???') continue
+        const x = (m.target / maxTarget) * barWidth
+        if (next) {
+          // This label's right edge (where its leader starts) must clear the next label's left edge
+          const nextLeft = next.x - next.run - next.textWidth
+          leaderRun[i] = Math.max(defaultLeaderRun, Math.ceil(x - nextLeft + labelGap))
+        }
+        next = { x, run: leaderRun[i], textWidth: m.text.length * 9 }
+      }
+    }
+
     const c = {
       background: '#333333',
       text: 'white',
@@ -148,50 +174,63 @@ export default async function handler(req: NextRequest) {
                 id="milestones"
                 style={{ display: 'flex', position: 'absolute', top: '4px', left: '4px', width: '100%' }}
               >
-                {milestones
-                  .slice(1)
-                  .filter((m, i) => !m.achieved || highestAchievedGoalIndex === i + 1)
-                  .map((m, i) => (
+                {shownMilestones.map((m, i) => {
+                  const color = i === 1 || m.text === 'Free the Add-on' ? c.text : c.faded
+                  const above = i % 2 === 1
+                  const run = leaderRun[i]
+                  const pad = 5 // room in the svg for the stroke
+                  return (
+                    // Zero-size anchor whose top-right corner is the dot's top-right corner; the dot
+                    // centre is 9px left of and below it.
                     <div
                       key={i}
                       style={{
                         position: 'absolute',
                         display: 'flex',
-                        flexDirection: i % 2 ? 'column' : 'column-reverse',
                         right: `${100 - (m.target / maxTarget) * 100}%`,
                         margin: `${32 / 2 - 9}px`,
                       }}
                     >
-                      <div
-                        className="text"
-                        style={{
-                          position: 'relative',
-                          right: '52px',
-                          top: i % 2 ? '-54px' : 0,
-                          textAlign: 'right',
-                          color: i === 1 || m.text === 'Free the Add-on' ? c.text : c.faded,
-                          display: m.text === '???' ? 'none' : 'block',
-                        }}
-                      >
-                        {m.text}
-                      </div>
-                      <div
-                        className="arrow"
-                        style={{
-                          position: 'relative',
-                          marginLeft: 'auto',
-                          marginTop: i % 2 ? '-64px' : '0px',
-                          marginBottom: i % 2 ? '8px' : '-10px',
-                          right: '30px',
-                          width: '8px',
-                          height: '58px',
-                          background: i === 1 || m.text === 'Free the Add-on' ? c.text : c.faded,
-                          border: `3px solid ${c.background}`,
-                          borderRadius: '20px',
-                          transform: i % 2 ? 'rotate(-45deg)' : 'rotate(45deg)',
-                          display: m.text === '???' ? 'none' : 'block',
-                        }}
-                      />
+                      {m.text !== '???' && (
+                        <svg
+                          width={run + 2 * pad}
+                          height={leaderRise + 2 * pad}
+                          style={{
+                            position: 'absolute',
+                            right: 9 - pad,
+                            top: above ? 9 + pad - (leaderRise + 2 * pad) : 9 - pad,
+                          }}
+                        >
+                          {[
+                            { stroke: c.background, strokeWidth: 8 },
+                            { stroke: color, strokeWidth: 2 },
+                          ].map((s, j) => (
+                            <line
+                              key={j}
+                              x1={run + pad}
+                              y1={above ? leaderRise + pad : pad}
+                              x2={pad + 2}
+                              y2={above ? pad + 9 : leaderRise + pad - 9}
+                              strokeLinecap="round"
+                              {...s}
+                            />
+                          ))}
+                        </svg>
+                      )}
+                      {m.text !== '???' && (
+                        <div
+                          className="text"
+                          style={{
+                            position: 'absolute',
+                            right: 9 + run,
+                            top: 9 + (above ? -leaderRise : leaderRise) - 11,
+                            color: color,
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {m.text}
+                        </div>
+                      )}
                       <div
                         className="dot"
                         style={{
@@ -206,7 +245,8 @@ export default async function handler(req: NextRequest) {
                         }}
                       />
                     </div>
-                  ))}
+                  )
+                })}
               </div>
             </div>
           </div>
