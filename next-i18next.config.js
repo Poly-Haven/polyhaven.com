@@ -34,6 +34,7 @@ module.exports = {
     'library',
     'license',
     'map',
+    'newsletter',
     'time',
     'vaults',
   ],

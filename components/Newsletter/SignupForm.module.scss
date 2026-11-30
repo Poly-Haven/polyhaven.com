@@ -1,0 +1,155 @@
+@import "constants/colors";
+@import "constants/mixins";
+
+.wrapper {
+  text-align: start;
+
+  p {
+    margin: 0.5em 0 0;
+  }
+}
+
+.form {
+  display: flex;
+  gap: 0.5em;
+
+  // Same field as the account page and gallery forms (RewardInfo, GallerySubmit).
+  input {
+    flex-grow: 1;
+    min-width: 0;
+    font-size: 1em;
+    border: 1px solid $c-background-light;
+    padding: 0.4em;
+    background-color: $c-background-lightish;
+    color: $c-text-light;
+    @include rounded();
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  .invalid {
+    border-color: $c-red;
+  }
+
+  // Keep the button the same width while its label is swapped for the Loader.
+  > :last-child {
+    flex-shrink: 0;
+    min-width: 7em;
+  }
+}
+
+.inline .form {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.stacked {
+  max-width: 20em;
+
+  .form {
+    flex-direction: column;
+    align-items: flex-start;
+
+    input {
+      align-self: stretch;
+    }
+  }
+}
+
+.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+
+  // Stacked: centre the column. Inline keeps the row's stretch so field and button match heights.
+  &.stacked .form {
+    align-items: center;
+  }
+}
+
+.captcha:not(:empty) {
+  margin-top: 0.5em;
+}
+
+.error {
+  font-weight: bold;
+  color: $c-red;
+}
+
+.consent {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.sent {
+  display: flex;
+  gap: 0.4em;
+  align-items: flex-start;
+  text-align: start;
+
+  strong {
+    color: white;
+  }
+}
+.check {
+  flex-shrink: 0;
+  font-size: 1.4em;
+  color: $c-green;
+}
+
+// Account page switch label while a public-form signup waits for its confirm click.
+.pending {
+  color: $c-yellow !important;
+}
+
+// /newsletter: the inline form at a readable width, stacked on phones.
+.page {
+  .inline {
+    max-width: 30em;
+  }
+
+  @media screen and (max-width: 500px) {
+    .inline .form {
+      flex-direction: column;
+      align-items: flex-start;
+
+      input {
+        align-self: stretch;
+      }
+    }
+  }
+}
+
+.live:focus {
+  outline: none;
+}
+
+// "Try again" is an action, not a navigation: a button that reads as an inline link.
+.linkButton {
+  font: inherit;
+  color: $c-accent;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  // Same as an inline link in a paragraph (styles/globals.scss).
+  box-shadow: 0 1px 0 $c-accent;
+  @include transition();
+
+  &:hover {
+    color: $c-accent-light;
+    box-shadow: 0 3px 0 $c-accent;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

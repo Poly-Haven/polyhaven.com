@@ -65,6 +65,29 @@ const PrivacyPage = () => {
           deleted, all Google account data associated with your account is permanently removed from our systems.
         </p>
 
+        <h2 id="newsletter">Newsletter</h2>
+        <p>
+          If you sign up for our <Link href="/newsletter">newsletter</Link>, we store your email address (encrypted),
+          the date you signed up, which form you used and the language you were browsing in. If you sign up with an
+          email form, nothing is sent until you confirm your address by clicking the link we email you. The switch on
+          your account page uses your account's address, and only asks you to confirm it if your account hasn't verified
+          it already.
+        </p>
+        <p>
+          Your browser also remembers whether you've signed up, are waiting to confirm, or closed the newsletter
+          suggestion, so we don't keep asking. These flags (named <code>newsletter_*</code>) stay in your browser's
+          local storage and are never sent to us.
+        </p>
+        <p>
+          The newsletter is sent through Amazon SES.
+        </p>
+        <p>
+          You can unsubscribe at any time with the link at the bottom of every email, or from your{' '}
+          <Link href="/account">account page</Link>. When you unsubscribe, your address is deleted. We keep only a
+          one-way hash of it, which can't be turned back into the address, so that we never add you again without a new
+          sign-up from you.
+        </p>
+
         <hr />
 
         <p>Other than what's mentioned above, Poly Haven does not store any user data or cookies.</p>

@@ -1,5 +1,6 @@
 import { useTranslation, Trans } from 'next-i18next'
 import { useRouter } from 'next/router'
+import { useUser } from '@auth0/nextjs-auth0/client'
 import Link from 'next/link'
 import LazyLoad from 'react-lazy-load'
 
@@ -7,6 +8,7 @@ import Button from 'components/UI/Button/Button'
 import Heart from 'components/UI/Icons/Heart'
 import SocialIcons from 'components/UI/Icons/SocialIcons/SocialIcons'
 import CorporateSponsors from 'components/CorporateSponsors/CorporateSponsors'
+import SignupForm from 'components/Newsletter/SignupForm'
 import PatronList from './PatronList'
 
 import styles from './Footer.module.scss'
@@ -14,6 +16,7 @@ import styles from './Footer.module.scss'
 const footer = () => {
   const { t } = useTranslation(['common'])
   const router = useRouter()
+  const { user } = useUser()
 
   return (
     <footer id={styles.footer} dir={['ar', 'fa', 'he'].includes(router.locale) ? 'rtl' : 'ltr'}>
@@ -110,6 +113,27 @@ const footer = () => {
             </div>
           </div>
           <SocialIcons />
+          <div className={styles.newsletter}>
+            <div className={styles.newsletterIntro}>
+              <h3>{t('common:newsletter.footer-title')}</h3>
+              <p>{t('common:newsletter.footer-p')}</p>
+            </div>
+            <div className={styles.newsletterForm}>
+              {/* Logged-in people manage it with the switch on /account. Resolved client-side after hydration,
+                  so the cached footer HTML stays the same for everyone. */}
+              {user ? (
+                <p>
+                  <Trans
+                    i18nKey="common:newsletter.footer-account"
+                    t={t}
+                    components={{ lnk: <Link href="/account" prefetch={false} /> }}
+                  />
+                </p>
+              ) : (
+                <SignupForm layout="inline" source="footer" />
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </footer>

@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Support Us"
   },
+  "newsletter": {
+    "after-download": "Wanna hear from us the old-fashioned way? Find out what we're working on behind the scenes, learn about new assets, or hear when vaults are unlocked.",
+    "consent": "Unsubscribe any time. <lnk>Privacy</lnk>",
+    "err-captcha": "We couldn't check that you're not a bot. Reload the page and try again.",
+    "err-email": "That doesn't look like an email address.",
+    "err-network": "Something went wrong. Check your connection and try again.",
+    "err-rate": "Too many tries from your connection. Wait a few minutes and try again.",
+    "err-server": "Something went wrong on our end. Please try again later.",
+    "footer-account": "Newsletter settings are on your <lnk>account page</lnk>.",
+    "footer-title": "Join our email newsletter!",
+    "footer-p": "Hear from us the old-fashioned way, find out what we're working on.",
+    "name": "Newsletter",
+    "on-list": "You're on the list. Every email has an unsubscribe link.",
+    "sent": "<strong>Check your inbox.</strong> If this address isn't subscribed yet, we've sent it a link to confirm. Nothing is sent until you click it.",
+    "subscribe": "Subscribe",
+    "try-again": "Wrong address? <lnk>Try again</lnk>"
+  },
   "optional": "Optional",
   "patron_one": "Patron",
   "patron_other": "Patrons",

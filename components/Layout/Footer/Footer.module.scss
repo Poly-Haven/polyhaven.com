@@ -129,3 +129,54 @@
     }
   }
 }
+
+// A full-width row under the link columns: intro on the left (right-aligned), form on the right.
+.links > .newsletter {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem;
+
+  .newsletterIntro {
+    flex: 0 1 26rem;
+    text-align: end;
+
+    h3 {
+      margin: 0 0 0.5em;
+    }
+
+    p {
+      color: $c-text-light;
+      margin: 0;
+    }
+  }
+
+  .newsletterForm {
+    flex: 0 1 26rem;
+    text-align: start;
+
+    > p {
+      color: $c-text-light;
+      margin: 0;
+    }
+  }
+
+  // Phones: one centred column, intro above the form.
+  @media screen and (max-width: 700px) {
+    flex-direction: column;
+    gap: 1rem;
+
+    .newsletterIntro {
+      flex-basis: auto;
+      text-align: center;
+    }
+
+    .newsletterForm {
+      flex-basis: auto;
+      width: 100%;
+      max-width: 26rem;
+    }
+  }
+}

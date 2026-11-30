@@ -15,6 +15,7 @@ import CourseAccess from 'components/RewardInfo/CourseAccess'
 import Sponsor from 'components/RewardInfo/Sponsor'
 import Stakeholder from 'components/RewardInfo/Stakeholder'
 import LinkText from 'components/LinkText/LinkText'
+import AccountNewsletter from 'components/Newsletter/AccountNewsletter'
 
 const rewardInfo = (r, uuid, patron) => {
   switch (r) {
@@ -93,6 +94,7 @@ const Page = () => {
         <p>
           <pre>{JSON.stringify(patron, null, 2)}</pre>
         </p>
+        <AccountNewsletter user={user} />
       </TextPage>
     )
   }
@@ -104,6 +106,7 @@ const Page = () => {
           {t('account:hi')} {patron['display_name'] || patron['name']}!
         </h1>
         <p>{t('account:not-patron-anymore')}</p>
+        <AccountNewsletter user={user} />
       </TextPage>
     )
   }
@@ -130,6 +133,8 @@ const Page = () => {
           ))}
         </>
       )}
+
+      <AccountNewsletter user={user} />
     </TextPage>
   )
 }
@@ -137,7 +142,7 @@ const Page = () => {
 export async function getStaticProps({ locale }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ['common', 'account'])),
+      ...(await serverSideTranslations(locale, ['common', 'account', 'newsletter'])),
     },
   }
 }

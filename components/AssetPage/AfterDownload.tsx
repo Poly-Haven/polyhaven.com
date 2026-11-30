@@ -1,16 +1,19 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useUser } from '@auth0/nextjs-auth0/client'
 import Link from 'next/link'
+import { useTranslation } from 'next-i18next'
 
 import asset_type_names from 'constants/asset_type_names.json'
 import { randomArraySelection } from 'utils/arrayUtils'
 import { ordinalSuffix } from 'utils/stringUtils'
 import { useUserPatron } from 'contexts/UserPatronContext'
+import useStoredState from 'hooks/useStoredState'
 
 import { MdClose } from 'react-icons/md'
 
 import DonationBox from 'components/DonationBox/DonationBox'
 import Roadmap from 'components/Roadmap/Roadmap'
+import SignupForm, { SYNC, isPendingFresh } from 'components/Newsletter/SignupForm'
 
 import styles from './AssetPage.module.scss'
 
@@ -18,6 +21,12 @@ const AfterDownload = ({ show, assetType, postDownloadStats }) => {
   const { user } = useUser()
   const { earlyAccess } = useUserPatron()
   const [prompt, setPrompt] = useState({ title: '', message: '', icon: '' })
+  const { t } = useTranslation('common')
+  const [newsletterSubscribed] = useStoredState('newsletter_subscribed', false, SYNC)
+  // Read once, not synced: a signup made in this panel must keep showing its "check your inbox".
+  const [newsletterPending] = useStoredState('newsletter_pending', null)
+  const [newsletterDismissed, setNewsletterDismissed] = useStoredState('newsletter_dismissed', false)
+  const [closedHere, setClosedHere] = useState(false) // Keep the line while the panel slides away.
 
   const [localUserDownloadCount, setLocalUserDownloadCount] = useState('0')
   useEffect(() => {
@@ -204,12 +213,24 @@ const AfterDownload = ({ show, assetType, postDownloadStats }) => {
     setPrompt(newPrompt)
   }
 
+  // Closing the panel once also dismisses the newsletter line for good on this browser.
+  const showNewsletter =
+    !newsletterSubscribed && !isPendingFresh(newsletterPending) && (!newsletterDismissed || closedHere)
+
   return (
-    <div className={`${styles.afterDownload} ${visible ? '' : styles.collapseAfterDownload}`}>
+    <div
+      className={`${styles.afterDownload} ${visible ? '' : styles.collapseAfterDownload}`}
+      // Collapsed, the panel only slides behind the sidebar: keep its controls out of the tab order.
+      {...(visible ? {} : { inert: '' })}
+    >
       <MdClose
         className={styles.close}
         onClick={() => {
           setVisible(false)
+          if (showNewsletter) {
+            setClosedHere(true)
+            setNewsletterDismissed(true)
+          }
         }}
       />
       <div className={styles.prompt}>
@@ -221,6 +242,12 @@ const AfterDownload = ({ show, assetType, postDownloadStats }) => {
       </div>
       <DonationBox />
       <Roadmap mini />
+      {showNewsletter && (
+        <div className={styles.newsletter}>
+          <p>{t('newsletter.after-download')}</p>
+          <SignupForm layout="inline" source="after_download" hollow />
+        </div>
+      )}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 @import "constants/colors";
 @import "constants/mixins";
+@import "constants/variables";
 
 .page {
   width: calc(100% - 2rem);
@@ -28,6 +29,11 @@
 
   strong {
     color: white;
+  }
+
+  // In-page anchors (e.g. /privacy#newsletter) land below the fixed header.
+  [id] {
+    scroll-margin-top: $v-header-height;
   }
 
   hr {

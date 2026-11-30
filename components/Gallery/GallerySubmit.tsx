@@ -22,6 +22,7 @@ import btnStyles from 'components/UI/Button/Button.module.scss'
 import { selectStyle } from 'styles/select'
 import { titleCase } from 'utils/stringUtils'
 import { AI_USE_LEVELS, AI_NOTE_MAX_LENGTH } from 'utils/aiDisclosure'
+import { TURNSTILE_SITEKEY } from 'utils/turnstile'
 
 const URL_VALIDATION_OPTIONS = {
   require_protocol: true,
@@ -421,7 +422,7 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
             </div>
           </Disabled>
           <Turnstile
-            sitekey="0x4AAAAAAAEEuWAzktXa7tBj"
+            sitekey={TURNSTILE_SITEKEY}
             onVerify={(_) => {
               setTurnStile(true)
               console.log('Turnstile verified!')

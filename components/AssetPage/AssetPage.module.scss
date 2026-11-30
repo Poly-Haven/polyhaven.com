@@ -438,6 +438,19 @@
     }
   }
 
+  .newsletter {
+    border-top: 1px solid rgba($c-text-light, 0.15);
+    margin-top: 1em;
+    padding: 1em 0 0.5em;
+
+    p {
+      line-height: 1.25em;
+    }
+    > p {
+      margin: 0 0 0.75em;
+    }
+  }
+
   .close {
     position: absolute;
     top: 0.4em;
