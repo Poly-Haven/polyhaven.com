@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Podržite nas"
   },
+  "newsletter": {
+    "after-download": "Želite li čuti novosti od nas na starinski način? Saznajte na čemu radimo iza kulisa, upoznajte se s novim resursima ili saznajte kad se otključaju trezori.",
+    "consent": "Odjavite se kad god želite. <lnk>Privatnost</lnk>",
+    "err-captcha": "Nismo uspjeli provjeriti jeste li bot. Ponovno učitajte stranicu i pokušajte opet.",
+    "err-email": "Ovo ne izgleda kao adresa e-pošte.",
+    "err-network": "Nešto je pošlo po zlu. Provjerite vezu i pokušajte opet.",
+    "err-rate": "Previše pokušaja s vaše veze. Pričekajte nekoliko minuta pa pokušajte opet.",
+    "err-server": "Nešto je pošlo po zlu s naše strane. Pokušajte ponovno kasnije.",
+    "footer-account": "Postavke biltena nalaze se na <lnk>stranici vašeg računa</lnk>.",
+    "footer-p": "Primajte novosti od nas na starinski način i saznajte na čemu radimo.",
+    "footer-title": "Prijavite se na naš bilten e-poštom!",
+    "name": "Bilten",
+    "on-list": "Na popisu ste. Svaka e-poruka sadrži poveznicu za odjavu.",
+    "sent": "<strong>Provjerite pristiglu poštu.</strong> Ako ova adresa još nije pretplaćena, poslali smo joj poveznicu za potvrdu. Nećemo ništa slati dok ne kliknete na nju.",
+    "subscribe": "Pretplatite se",
+    "try-again": "Pogrešna adresa? <lnk>Pokušajte ponovno</lnk>"
+  },
   "optional": "Neobavezno",
   "patron_one": "Pokrovitelj",
   "patron_other": "pokrovitelji",

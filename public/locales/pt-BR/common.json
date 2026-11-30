@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Apoie-nos"
   },
+  "newsletter": {
+    "after-download": "Quer receber notícias nossas à moda antiga? Saiba no que estamos trabalhando nos bastidores, conheça novos assets ou fique sabendo quando os cofres forem desbloqueados.",
+    "consent": "Cancele a inscrição quando quiser. <lnk>Privacidade</lnk>",
+    "err-captcha": "Não foi possível verificar se você não é um robô. Recarregue a página e tente novamente.",
+    "err-email": "Esse endereço não parece ser um e-mail.",
+    "err-network": "Algo deu errado. Verifique sua conexão e tente novamente.",
+    "err-rate": "Muitas tentativas a partir da sua conexão. Aguarde alguns minutos e tente novamente.",
+    "err-server": "Algo deu errado do nosso lado. Tente novamente mais tarde.",
+    "footer-account": "As configurações da newsletter estão na <lnk>página da sua conta</lnk>.",
+    "footer-p": "Receba notícias nossas à moda antiga e descubra no que estamos trabalhando.",
+    "footer-title": "Assine nossa newsletter por e-mail!",
+    "name": "Newsletter",
+    "on-list": "Você está na lista. Todos os e-mails têm um link para cancelar a inscrição.",
+    "sent": "<strong>Confira sua caixa de entrada.</strong> Se esse endereço ainda não estiver inscrito, enviamos um link para confirmá-lo. Você só receberá e-mails depois de clicar nele.",
+    "subscribe": "Assinar",
+    "try-again": "Endereço errado? <lnk>Tente novamente</lnk>"
+  },
   "optional": "Opcional",
   "patron_one": "Patrono",
   "patron_other": "Patronos",

@@ -86,6 +86,23 @@
     "status": "Stato",
     "support-us": "Supportaci"
   },
+  "newsletter": {
+    "after-download": "Ti va di ricevere nostre notizie alla vecchia maniera? Scopri a cosa stiamo lavorando dietro le quinte, dai un’occhiata ai nuovi asset o scopri quando vengono sbloccati i vault.",
+    "consent": "Puoi annullare l’iscrizione quando vuoi. <lnk>Privacy</lnk>",
+    "err-captcha": "Non siamo riusciti a verificare che tu non sia un bot. Ricarica la pagina e riprova.",
+    "err-email": "Questo non sembra un indirizzo email.",
+    "err-network": "Qualcosa è andato storto. Controlla la connessione e riprova.",
+    "err-rate": "Troppe richieste dalla tua connessione. Aspetta qualche minuto e riprova.",
+    "err-server": "Qualcosa è andato storto da parte nostra. Riprova più tardi.",
+    "footer-account": "Le impostazioni della newsletter si trovano nella <lnk>pagina del tuo account</lnk>.",
+    "footer-p": "Ricevi nostre notizie alla vecchia maniera e scopri a cosa stiamo lavorando.",
+    "footer-title": "Iscriviti alla nostra newsletter via email!",
+    "name": "Newsletter",
+    "on-list": "Sei nella lista. Ogni email contiene un link per annullare l’iscrizione.",
+    "sent": "<strong>Controlla la posta in arrivo.</strong> Se questo indirizzo non è ancora iscritto, gli abbiamo inviato un link di conferma. Non invieremo nulla finché non farai clic sul link.",
+    "subscribe": "Iscriviti",
+    "try-again": "Indirizzo sbagliato? <lnk>Riprova</lnk>"
+  },
   "optional": "Opzionale",
   "patron_one": "Patrons",
   "patron_other": "Patrons",

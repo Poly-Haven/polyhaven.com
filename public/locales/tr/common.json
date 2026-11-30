@@ -86,6 +86,23 @@
     "status": "Durum",
     "support-us": "Bizi destekle"
   },
+  "newsletter": {
+    "after-download": "Bizden eski usul haber almak ister misiniz? Arka planda neler üzerinde çalıştığımızı öğrenin, yeni varlıklardan haberdar olun ya da kasalar açıldığında haber alın.",
+    "consent": "İstediğiniz zaman abonelikten çıkabilirsiniz. <lnk>Gizlilik</lnk>",
+    "err-captcha": "Bot olmadığınızı doğrulayamadık. Sayfayı yenileyip tekrar deneyin.",
+    "err-email": "Bu, e-posta adresine benzemiyor.",
+    "err-network": "Bir şeyler ters gitti. Bağlantınızı kontrol edip tekrar deneyin.",
+    "err-rate": "Bağlantınızdan çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
+    "err-server": "Bizim tarafımızda bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.",
+    "footer-account": "Bülten ayarlarını <lnk>hesap sayfanızda</lnk> bulabilirsiniz.",
+    "footer-p": "Eski usul bizden haber alın, neler üzerinde çalıştığımızı öğrenin.",
+    "footer-title": "E-posta bültenimize katılın!",
+    "name": "Bülten",
+    "on-list": "Listemize eklendiniz. Her e-postada abonelikten çıkma bağlantısı bulunur.",
+    "sent": "<strong>Gelen kutunuzu kontrol edin.</strong> Bu adres henüz abone değilse, onaylamanız için bir bağlantı gönderdik. Siz tıklayana kadar hiçbir şey gönderilmez.",
+    "subscribe": "Abone ol",
+    "try-again": "Adres yanlış mı? <lnk>Tekrar deneyin</lnk>"
+  },
   "optional": "İsteğe bağlı",
   "patron_one": "Kullanıcı",
   "patron_other": "Kullanıcılar",

@@ -86,6 +86,23 @@
     "status": "Trạng thái",
     "support-us": "Hỗ trợ chúng tôi"
   },
+  "newsletter": {
+    "after-download": "Muốn nhận tin từ chúng tôi theo cách truyền thống? Tìm hiểu những gì chúng tôi đang thực hiện phía sau hậu trường, khám phá tài nguyên mới hoặc biết khi nào các Vault được mở khóa.",
+    "consent": "Bạn có thể hủy đăng ký bất cứ lúc nào. <lnk>Quyền riêng tư</lnk>",
+    "err-captcha": "Chúng tôi không thể xác minh rằng bạn không phải bot. Hãy tải lại trang và thử lại.",
+    "err-email": "Địa chỉ này có vẻ không phải địa chỉ email.",
+    "err-network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối rồi thử lại.",
+    "err-rate": "Có quá nhiều lần thử từ kết nối của bạn. Hãy đợi vài phút rồi thử lại.",
+    "err-server": "Đã xảy ra lỗi ở phía chúng tôi. Vui lòng thử lại sau.",
+    "footer-account": "Bạn có thể chỉnh cài đặt bản tin trên <lnk>trang tài khoản</lnk>.",
+    "footer-p": "Nhận tin từ chúng tôi theo cách truyền thống và tìm hiểu những gì chúng tôi đang thực hiện.",
+    "footer-title": "Đăng ký nhận bản tin qua email của chúng tôi!",
+    "name": "Bản tin",
+    "on-list": "Bạn đã có tên trong danh sách. Mỗi email đều có liên kết hủy đăng ký.",
+    "sent": "<strong>Hãy kiểm tra hộp thư đến.</strong> Nếu địa chỉ này chưa đăng ký, chúng tôi đã gửi một liên kết xác nhận đến đó. Chúng tôi sẽ không gửi gì cho đến khi bạn nhấp vào liên kết.",
+    "subscribe": "Đăng ký",
+    "try-again": "Nhập sai địa chỉ? <lnk>Thử lại</lnk>"
+  },
   "optional": "Tùy chọn",
   "patron_one": "Người ủng hộ",
   "patron_other": "Người ủng hộ",

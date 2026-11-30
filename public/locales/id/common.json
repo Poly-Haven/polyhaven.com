@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Dukung Kami"
   },
+  "newsletter": {
+    "after-download": "Ingin mendengar kabar dari kami lewat cara lama? Cari tahu apa yang sedang kami kerjakan di balik layar, kenali aset baru, atau dapatkan kabar saat vault dibuka.",
+    "consent": "Berhenti berlangganan kapan saja. <lnk>Privasi</lnk>",
+    "err-captcha": "Kami tidak dapat memastikan bahwa Anda bukan bot. Muat ulang halaman dan coba lagi.",
+    "err-email": "Sepertinya itu bukan alamat email.",
+    "err-network": "Terjadi kesalahan. Periksa koneksi Anda dan coba lagi.",
+    "err-rate": "Terlalu banyak percobaan dari koneksi Anda. Tunggu beberapa menit lalu coba lagi.",
+    "err-server": "Terjadi kesalahan di pihak kami. Silakan coba lagi nanti.",
+    "footer-account": "Pengaturan newsletter ada di <lnk>halaman akun</lnk> Anda.",
+    "footer-p": "Dapatkan kabar dari kami lewat cara lama dan cari tahu apa yang sedang kami kerjakan.",
+    "footer-title": "Berlangganan newsletter email kami!",
+    "name": "Newsletter",
+    "on-list": "Anda sudah masuk daftar. Setiap email memiliki tautan untuk berhenti berlangganan.",
+    "sent": "<strong>Periksa kotak masuk Anda.</strong> Jika alamat ini belum berlangganan, kami telah mengirimkan tautan konfirmasi. Tidak ada email yang akan dikirim sampai Anda mengeklik tautan tersebut.",
+    "subscribe": "Berlangganan",
+    "try-again": "Salah alamat? <lnk>Coba lagi</lnk>"
+  },
   "optional": "Opsional",
   "patron_one": "Pelindung",
   "patron_other": "Pelindung",

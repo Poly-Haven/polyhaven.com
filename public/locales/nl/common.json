@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Steun ons"
   },
+  "newsletter": {
+    "after-download": "Wil je op de ouderwetse manier van ons horen? Ontdek waar we achter de schermen aan werken, lees over nieuwe assets of hoor wanneer kluizen worden ontgrendeld.",
+    "consent": "Je kunt je op elk moment uitschrijven. <lnk>Privacy</lnk>",
+    "err-captcha": "We konden niet controleren of je geen bot bent. Laad de pagina opnieuw en probeer het nog eens.",
+    "err-email": "Dit lijkt geen e-mailadres te zijn.",
+    "err-network": "Er is iets misgegaan. Controleer je verbinding en probeer het opnieuw.",
+    "err-rate": "Er zijn te veel pogingen gedaan vanaf je verbinding. Wacht een paar minuten en probeer het opnieuw.",
+    "err-server": "Er is iets misgegaan aan onze kant. Probeer het later opnieuw.",
+    "footer-account": "Je vindt de nieuwsbriefinstellingen op je <lnk>accountpagina</lnk>.",
+    "footer-p": "Hoor op de ouderwetse manier van ons en ontdek waar we aan werken.",
+    "footer-title": "Schrijf je in voor onze e-mailnieuwsbrief!",
+    "name": "Nieuwsbrief",
+    "on-list": "Je staat op de lijst. In elke e-mail staat een link om je uit te schrijven.",
+    "sent": "<strong>Check je inbox.</strong> Als dit adres nog niet is ingeschreven, hebben we er een link naartoe gestuurd om de inschrijving te bevestigen. Er wordt niets verstuurd totdat je erop klikt.",
+    "subscribe": "Inschrijven",
+    "try-again": "Verkeerd adres? <lnk>Probeer het opnieuw</lnk>"
+  },
   "optional": "Optioneel",
   "patron_one": "Patron",
   "patron_other": "Patrons",

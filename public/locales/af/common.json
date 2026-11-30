@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Ondersteun Ons"
   },
+  "newsletter": {
+    "after-download": "Wil jy op die outydse manier van ons hoor? Vind uit waaraan ons agter die skerms werk, leer van nuwe bates, of hoor wanneer kluise ontsluit word.",
+    "consent": "Teken enige tyd uit. <lnk>Privaatheid</lnk>",
+    "err-captcha": "Ons kon nie bevestig dat jy nie ’n bot is nie. Herlaai die bladsy en probeer weer.",
+    "err-email": "Dit lyk nie na ’n e-posadres nie.",
+    "err-network": "Iets het verkeerd geloop. Gaan jou verbinding na en probeer weer.",
+    "err-rate": "Te veel pogings vanaf jou verbinding. Wag ’n paar minute en probeer weer.",
+    "err-server": "Iets het aan ons kant verkeerd geloop. Probeer asseblief later weer.",
+    "footer-account": "Nuusbriefinstellings is op jou <lnk>rekeningbladsy</lnk>.",
+    "footer-p": "Hoor op die outydse manier van ons en vind uit waaraan ons werk.",
+    "footer-title": "Sluit aan by ons e-posnuusbrief!",
+    "name": "Nuusbrief",
+    "on-list": "Jy is op die lys. Elke e-pos bevat ’n skakel om uit te teken.",
+    "sent": "<strong>Gaan jou inkassie na.</strong> As hierdie adres nog nie ingeteken is nie, het ons ’n skakel gestuur om dit te bevestig. Niks word gestuur voordat jy daarop klik nie.",
+    "subscribe": "Teken in",
+    "try-again": "Verkeerde adres? <lnk>Probeer weer</lnk>"
+  },
   "optional": "Opsioneel",
   "patron_one": "Beskermheer",
   "patron_other": "Beskermhere",

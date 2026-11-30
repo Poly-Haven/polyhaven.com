@@ -86,6 +86,23 @@
     "status": "Állapot",
     "support-us": "Támogass minket"
   },
+  "newsletter": {
+    "after-download": "Szeretnél a hagyományos módon értesülni rólunk? Tudd meg, min dolgozunk a háttérben, ismerd meg az új asseteket, vagy értesülj róla, amikor megnyílnak a vaultok.",
+    "consent": "Bármikor leiratkozhatsz. <lnk>Adatvédelem</lnk>",
+    "err-captcha": "Nem sikerült ellenőriznünk, hogy nem vagy bot. Töltsd újra az oldalt, és próbáld meg újra.",
+    "err-email": "Ez nem tűnik e-mail-címnek.",
+    "err-network": "Valami hiba történt. Ellenőrizd a kapcsolatodat, és próbáld meg újra.",
+    "err-rate": "Túl sok próbálkozás érkezett a kapcsolatodról. Várj néhány percet, majd próbáld meg újra.",
+    "err-server": "Nálunk történt valami hiba. Kérjük, próbáld meg később újra.",
+    "footer-account": "A hírlevél beállításait a <lnk>fiókod oldalán</lnk> találod.",
+    "footer-p": "Értesülj rólunk a hagyományos módon, és tudd meg, min dolgozunk.",
+    "footer-title": "Iratkozz fel e-mailes hírlevelünkre!",
+    "name": "Hírlevél",
+    "on-list": "Felkerültél a listára. Minden e-mailben találsz leiratkozási linket.",
+    "sent": "<strong>Nézd meg a beérkező leveleidet.</strong> Ha erre a címre még nem iratkoztál fel, küldtünk rá egy megerősítő linket. Csak akkor küldünk leveleket, ha rákattintasz.",
+    "subscribe": "Feliratkozás",
+    "try-again": "Rossz cím? <lnk>Próbáld újra</lnk>"
+  },
   "optional": "Választható",
   "patron_one": "Mecénás",
   "patron_other": "Mecénások",

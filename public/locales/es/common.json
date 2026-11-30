@@ -86,6 +86,23 @@
     "status": "Estado",
     "support-us": "Apóyanos"
   },
+  "newsletter": {
+    "after-download": "¿Te gustaría saber de nosotros a la antigua? Descubre en qué estamos trabajando entre bastidores, entérate de los nuevos recursos o de cuándo se desbloquean las bóvedas.",
+    "consent": "Puedes darte de baja cuando quieras. <lnk>Privacidad</lnk>",
+    "err-captcha": "No pudimos comprobar que no seas un bot. Recarga la página e inténtalo de nuevo.",
+    "err-email": "Eso no parece una dirección de correo electrónico.",
+    "err-network": "Algo salió mal. Comprueba tu conexión e inténtalo de nuevo.",
+    "err-rate": "Demasiados intentos desde tu conexión. Espera unos minutos e inténtalo de nuevo.",
+    "err-server": "Algo salió mal de nuestro lado. Inténtalo de nuevo más tarde.",
+    "footer-account": "Puedes cambiar la configuración del boletín en la <lnk>página de tu cuenta</lnk>.",
+    "footer-p": "Entérate de nosotros a la antigua y descubre en qué estamos trabajando.",
+    "footer-title": "¡Suscríbete a nuestro boletín por correo electrónico!",
+    "name": "Boletín",
+    "on-list": "Ya estás en la lista. Todos los correos incluyen un enlace para darte de baja.",
+    "sent": "<strong>Revisa tu bandeja de entrada.</strong> Si esta dirección aún no está suscrita, le hemos enviado un enlace de confirmación. No enviaremos nada hasta que hagas clic en él.",
+    "subscribe": "Suscribirse",
+    "try-again": "¿Dirección incorrecta? <lnk>Inténtalo de nuevo</lnk>"
+  },
   "optional": "Opcional",
   "patron_one": "Patrocinador",
   "patron_other": "Patrons",

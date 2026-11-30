@@ -86,6 +86,23 @@
     "status": "Statut",
     "support-us": "Soutenez-nous"
   },
+  "newsletter": {
+    "after-download": "Envie de recevoir de nos nouvelles à l’ancienne ? Découvrez ce sur quoi nous travaillons en coulisses, les nouveaux assets ou les déblocages de coffres.",
+    "consent": "Désabonnez-vous à tout moment. <lnk>Confidentialité</lnk>",
+    "err-captcha": "Nous n’avons pas pu vérifier que vous n’êtes pas un robot. Rechargez la page et réessayez.",
+    "err-email": "Cette adresse ne ressemble pas à une adresse e-mail.",
+    "err-network": "Un problème est survenu. Vérifiez votre connexion et réessayez.",
+    "err-rate": "Trop de tentatives depuis votre connexion. Attendez quelques minutes et réessayez.",
+    "err-server": "Un problème est survenu de notre côté. Veuillez réessayer plus tard.",
+    "footer-account": "Les paramètres de la newsletter se trouvent sur la <lnk>page de votre compte</lnk>.",
+    "footer-p": "Recevez de nos nouvelles à l’ancienne et découvrez ce sur quoi nous travaillons.",
+    "footer-title": "Abonnez-vous à notre newsletter !",
+    "name": "Newsletter",
+    "on-list": "Vous êtes inscrit·e. Chaque e-mail contient un lien de désabonnement.",
+    "sent": "<strong>Vérifiez votre boîte de réception.</strong> Si cette adresse n’est pas encore abonnée, nous lui avons envoyé un lien de confirmation. Aucun e-mail ne sera envoyé tant que vous n’aurez pas cliqué dessus.",
+    "subscribe": "S’abonner",
+    "try-again": "Mauvaise adresse ? <lnk>Réessayez</lnk>"
+  },
   "optional": "Optionnel",
   "patron_one": "Patron",
   "patron_other": "Patrons",

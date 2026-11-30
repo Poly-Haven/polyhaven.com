@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Unterstütze uns"
   },
+  "newsletter": {
+    "after-download": "Möchtest du auf die altmodische Art von uns hören? Erfahre, woran wir hinter den Kulissen arbeiten, entdecke neue Assets oder erfahre, wenn Vaults freigeschaltet werden.",
+    "consent": "Du kannst dich jederzeit abmelden. <lnk>Datenschutz</lnk>",
+    "err-captcha": "Wir konnten nicht überprüfen, ob du kein Bot bist. Lade die Seite neu und versuche es noch einmal.",
+    "err-email": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+    "err-network": "Etwas ist schiefgelaufen. Überprüfe deine Verbindung und versuche es noch einmal.",
+    "err-rate": "Zu viele Versuche über deine Verbindung. Warte ein paar Minuten und versuche es noch einmal.",
+    "err-server": "Bei uns ist etwas schiefgelaufen. Bitte versuche es später noch einmal.",
+    "footer-account": "Die Newsletter-Einstellungen findest du auf deiner <lnk>Kontoseite</lnk>.",
+    "footer-p": "Bleib auf die altmodische Art auf dem Laufenden und erfahre, woran wir arbeiten.",
+    "footer-title": "Abonniere unseren E-Mail-Newsletter!",
+    "name": "Newsletter",
+    "on-list": "Du stehst auf der Liste. Jede E-Mail enthält einen Abmeldelink.",
+    "sent": "<strong>Schau in deinen Posteingang.</strong> Falls diese Adresse noch nicht angemeldet ist, haben wir einen Bestätigungslink dorthin geschickt. Es wird erst etwas versendet, wenn du darauf klickst.",
+    "subscribe": "Abonnieren",
+    "try-again": "Falsche Adresse? <lnk>Nochmal versuchen</lnk>"
+  },
   "optional": "optional",
   "patron_one": "Unterstützer",
   "patron_other": "Förderer",

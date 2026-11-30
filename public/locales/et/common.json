@@ -86,6 +86,23 @@
     "status": "Staatus",
     "support-us": "Toetage meid"
   },
+  "newsletter": {
+    "after-download": "Tahad meilt uudiseid kuulda vanamoodsal moel? Saa teada, millega me kulisside taga tegeleme, tutvu uute varadega või kuule, kui Vault’id avatakse.",
+    "consent": "Saad igal ajal tellimusest loobuda. <lnk>Privaatsus</lnk>",
+    "err-captcha": "Me ei saanud kontrollida, kas sa pole robot. Laadi leht uuesti ja proovi veel kord.",
+    "err-email": "See ei paista olevat e-posti aadress.",
+    "err-network": "Midagi läks valesti. Kontrolli ühendust ja proovi uuesti.",
+    "err-rate": "Sinu ühendusest on tehtud liiga palju katseid. Oota mõni minut ja proovi uuesti.",
+    "err-server": "Meie poolel läks midagi valesti. Proovi hiljem uuesti.",
+    "footer-account": "Uudiskirja seaded leiad oma <lnk>konto lehelt</lnk>.",
+    "footer-p": "Kuule meist vanamoodsal moel ja saa teada, millega me tegeleme.",
+    "footer-title": "Liitu meie e-posti uudiskirjaga!",
+    "name": "Uudiskiri",
+    "on-list": "Oled nimekirjas. Igas e-kirjas on tellimusest loobumise link.",
+    "sent": "<strong>Vaata oma postkasti.</strong> Kui see aadress pole veel tellijaks registreeritud, saatsime sellele kinnitamislingi. Midagi ei saadeta enne, kui klõpsad sellel.",
+    "subscribe": "Telli",
+    "try-again": "Vale aadress? <lnk>Proovi uuesti</lnk>"
+  },
   "optional": "Valikuline",
   "patron_one": "Patroon",
   "patron_other": "Patroonid",

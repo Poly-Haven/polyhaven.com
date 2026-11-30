@@ -86,6 +86,23 @@
     "status": "Status",
     "support-us": "Wesprzyj Nas"
   },
+  "newsletter": {
+    "after-download": "Chcesz otrzymywać od nas wiadomości w tradycyjny sposób? Dowiedz się, nad czym pracujemy za kulisami, poznaj nowe zasoby i dowiedz się, kiedy otwieramy skarbce.",
+    "consent": "Możesz zrezygnować w dowolnym momencie. <lnk>Prywatność</lnk>",
+    "err-captcha": "Nie udało nam się sprawdzić, czy nie jesteś botem. Odśwież stronę i spróbuj ponownie.",
+    "err-email": "To nie wygląda na adres e-mail.",
+    "err-network": "Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie.",
+    "err-rate": "Zbyt wiele prób z Twojego połączenia. Odczekaj kilka minut i spróbuj ponownie.",
+    "err-server": "Coś poszło nie tak po naszej stronie. Spróbuj ponownie później.",
+    "footer-account": "Ustawienia newslettera znajdziesz na <lnk>stronie konta</lnk>.",
+    "footer-p": "Otrzymuj od nas wiadomości w tradycyjny sposób i dowiedz się, nad czym pracujemy.",
+    "footer-title": "Dołącz do naszego newslettera!",
+    "name": "Newsletter",
+    "on-list": "Jesteś na liście. W każdej wiadomości e-mail znajdziesz link do rezygnacji z subskrypcji.",
+    "sent": "<strong>Sprawdź swoją skrzynkę odbiorczą.</strong> Jeśli ten adres nie jest jeszcze zapisany do newslettera, wysłaliśmy na niego link potwierdzający. Nic nie wyślemy, dopóki go nie klikniesz.",
+    "subscribe": "Zapisz się",
+    "try-again": "Nieprawidłowy adres? <lnk>Spróbuj ponownie</lnk>"
+  },
   "optional": "Opcjonalne",
   "patron_one": "Patronów",
   "patron_other": "Patronów",
