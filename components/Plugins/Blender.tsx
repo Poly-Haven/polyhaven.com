@@ -7,6 +7,7 @@ import Button from 'components/UI/Button/Button'
 import BlenderMarket from 'components/UI/Icons/BlenderMarket'
 import Roadmap from 'components/Roadmap/Roadmap'
 import CallToAction from './CallToAction'
+import Changelog, { type ChangelogEntry } from './Changelog'
 
 import { MdApps, MdOutlineInstallDesktop, MdInfo, MdDownload, MdOpenInNew } from 'react-icons/md'
 import { RiVipCrownLine } from 'react-icons/ri'
@@ -49,7 +50,7 @@ const Feature = ({ title, image, hover, children }) => {
   )
 }
 
-const Blender = ({ numAssets }) => {
+const Blender = ({ numAssets, changelog = [] }: { numAssets: number; changelog?: ChangelogEntry[] }) => {
   const siteImg = useSiteImg()
   const { patron } = useUserPatron()
 
@@ -243,6 +244,9 @@ const Blender = ({ numAssets }) => {
           color="hollow"
         />
       </div>
+
+      <div className={styles.spacer} />
+      <Changelog entries={changelog} />
     </div>
   )
 }

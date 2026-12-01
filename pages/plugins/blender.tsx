@@ -5,7 +5,7 @@ import { useTranslation } from 'next-i18next'
 import TextPage from 'components/Layout/TextPage/TextPage'
 import Blender from 'components/Plugins/Blender'
 
-const PluginPage = ({ numAssets }) => {
+const PluginPage = ({ numAssets, changelog }) => {
   const { t } = useTranslation(['common'])
 
   return (
@@ -14,7 +14,7 @@ const PluginPage = ({ numAssets }) => {
       description="Get our assets directly in Blender's asset browser"
       url="/plugins/blender"
     >
-      <Blender numAssets={numAssets} />
+      <Blender numAssets={numAssets} changelog={changelog} />
     </TextPage>
   )
 }
@@ -31,9 +31,14 @@ export async function getStaticProps({ locale }) {
 
   // Let failures throw: on revalidation that keeps the last good page, where the caught Error used
   // to leave numAssets undefined, which Next refuses to serialise.
-  const data = await fetch(`${baseUrl}/categories/all?future=true`)
-    .then(handleErrors)
-    .then((response) => response.json())
+  const [data, changelog] = await Promise.all([
+    fetch(`${baseUrl}/categories/all?future=true`)
+      .then(handleErrors)
+      .then((response) => response.json()),
+    fetch(`${baseUrl}/changelog/blender`)
+      .then(handleErrors)
+      .then((response) => response.json()),
+  ])
 
   const numAssets = data['all']
 
@@ -44,6 +49,7 @@ export async function getStaticProps({ locale }) {
       // pageview: getStaticProps runs at build time and on revalidation only.
       imageVersions: await getImageVersions(['site_images/plugins']),
       numAssets: numAssets,
+      changelog: changelog,
     },
     revalidate: 60 * 60 * 4, // 4 hours
   }

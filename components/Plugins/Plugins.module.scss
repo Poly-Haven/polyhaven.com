@@ -195,3 +195,98 @@
   opacity: 0;
   @include transition;
 }
+
+.changelog {
+  padding-top: 2rem;
+
+  .releaseList {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .release {
+    padding: 1.5rem 0;
+    border-top: 1px solid $c-background-light;
+    color: $c-text-light;
+
+    &:first-child {
+      border-top: none;
+      padding-top: 0.5rem;
+    }
+  }
+
+  .releaseHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+
+      a {
+        color: $c-text-bright;
+        @include transition();
+
+        &:hover {
+          color: $c-accent-light;
+        }
+      }
+    }
+  }
+
+  .releaseDate {
+    color: $c-gray;
+    font-size: 0.9rem;
+  }
+
+  .releaseBody {
+    ul {
+      margin: 0.25rem 0;
+      padding-left: 1.4rem;
+    }
+
+    ul ul {
+      margin-top: 0.3rem;
+    }
+
+    li {
+      margin: 0.45rem 0;
+      line-height: 1.55;
+    }
+
+    p {
+      margin: 0.65rem 0;
+      line-height: 1.55;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    h4 {
+      margin: 0.85rem 0 0.35rem;
+      color: $c-text-bright;
+      text-align: left;
+    }
+
+    code {
+      background: $c-background-dark;
+      padding: 0.1em 0.35em;
+      font-size: 0.9em;
+    }
+  }
+
+  .changelogToggle {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
