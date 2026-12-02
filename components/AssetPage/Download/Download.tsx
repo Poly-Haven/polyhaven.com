@@ -334,12 +334,12 @@ const Download = ({ assetID, data, files, setPreview, patron, texelDensity, call
         },
         usd: {
           label: 'USD',
-          tooltip: `Universal Scene Description, ${t('formats.most-software')}`,
+          tooltip: `Universal Scene Description, ${t('formats.most-software')}<br/>${t('formats.incl-tex')}`,
           icon: <IconUSD />,
         },
         fbx: {
           label: 'FBX',
-          tooltip: `Autodesk FBX, ${t('formats.most-software')}`,
+          tooltip: `Autodesk FBX, ${t('formats.most-software')}<br/>${t('formats.incl-tex')}`,
           icon: <IconFile text="F" />,
         },
         mtlx: {
