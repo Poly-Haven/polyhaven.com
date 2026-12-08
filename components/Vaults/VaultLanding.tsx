@@ -61,6 +61,26 @@ const VaultLanding = ({ vaults }) => {
   // Undefined once every vault has been released - the copy that uses it is skipped in that case.
   const nextVault: any = Object.values(locked)[0]
 
+  // Between vaults - every announced one has been released and the next isn't ready yet. The
+  // page then leads with what the community unlocked, and drops the copy that sells locked content.
+  const allUnlocked = !nextVault
+
+  // Most recent release first: /vaults is target-ascending, which for released vaults is oldest first.
+  const unlockedIds = Object.keys(unlocked).reverse()
+  const pastVaults = unlockedIds.length ? (
+    <div className={`${styles.pastVaults} ${allUnlocked ? styles.pastVaultsTop : ''}`}>
+      <div className={styles.pastVaultsHeader}>
+        <h2>🎉 {t(allUnlocked ? 'vaults:all-unlocked' : 'vaults:past-vaults')}</h2>
+        <p>{t(allUnlocked ? 'vaults:all-unlocked-intro' : 'vaults:past-vaults-intro')}</p>
+      </div>
+      <div className={styles.vaultsList}>
+        {unlockedIds.map((vaultId) => (
+          <VaultBanner key={vaultId} vault={unlocked[vaultId]} numPatrons={numPatrons} />
+        ))}
+      </div>
+    </div>
+  ) : null
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
@@ -75,11 +95,15 @@ const VaultLanding = ({ vaults }) => {
         </p>
       </div>
 
-      <div className={styles.vaultsList}>
-        {Object.keys(locked).map((vaultId) => (
-          <VaultBanner key={vaultId} vault={locked[vaultId]} numPatrons={numPatrons} />
-        ))}
-      </div>
+      {allUnlocked ? (
+        pastVaults
+      ) : (
+        <div className={styles.vaultsList}>
+          {Object.keys(locked).map((vaultId) => (
+            <VaultBanner key={vaultId} vault={locked[vaultId]} numPatrons={numPatrons} />
+          ))}
+        </div>
+      )}
 
       <div className={styles.infoSection}>
         <div className={styles.row}>
@@ -107,17 +131,23 @@ const VaultLanding = ({ vaults }) => {
                 />
               </p>
             ) : null}
-            <p>
-              <Trans i18nKey="vaults:how-it-works-p4" t={t} components={{ strong: <strong /> }} />
-            </p>
-            <p>
-              <Trans
-                i18nKey="vaults:how-it-works-p5"
-                t={t}
-                values={{ numAssets }}
-                components={{ strong: <strong /> }}
-              />
-            </p>
+            {/* Both sell access to what's locked right now ("Until then..." follows p3), so with
+                nothing locked they would promise "all 0 vaulted assets". */}
+            {allUnlocked ? null : (
+              <>
+                <p>
+                  <Trans i18nKey="vaults:how-it-works-p4" t={t} components={{ strong: <strong /> }} />
+                </p>
+                <p>
+                  <Trans
+                    i18nKey="vaults:how-it-works-p5"
+                    t={t}
+                    values={{ numAssets }}
+                    components={{ strong: <strong /> }}
+                  />
+                </p>
+              </>
+            )}
             <p>
               <Trans
                 i18nKey="vaults:how-it-works-p6"
@@ -130,7 +160,7 @@ const VaultLanding = ({ vaults }) => {
           <div className={styles.donationBox}>
             <h2 style={{ textAlign: 'center' }}>
               <Trans
-                i18nKey="vaults:donation-heading"
+                i18nKey={allUnlocked ? 'vaults:donation-heading-none' : 'vaults:donation-heading'}
                 t={t}
                 values={{ numAssets }}
                 components={{ span: <span className={styles.green} /> }}
@@ -143,19 +173,7 @@ const VaultLanding = ({ vaults }) => {
 
       <Roadmap vaults />
 
-      {Object.keys(unlocked).length ? (
-        <div className={styles.pastVaults}>
-          <div className={styles.pastVaultsHeader}>
-            <h2>🎉 {t('vaults:past-vaults')}</h2>
-            <p>{t('vaults:past-vaults-intro')}</p>
-          </div>
-          <div className={styles.vaultsList}>
-            {Object.keys(unlocked).map((vaultId) => (
-              <VaultBanner key={vaultId} vault={unlocked[vaultId]} numPatrons={numPatrons} />
-            ))}
-          </div>
-        </div>
-      ) : null}
+      {allUnlocked ? null : pastVaults}
 
       <div className={styles.textSection} style={{ marginBottom: '5em' }}>
         <h1>{t('vaults:faq')}</h1>

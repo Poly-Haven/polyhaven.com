@@ -10,8 +10,12 @@ import { vaultsByStatus } from 'utils/vaults'
 
 export default function CollectionsPage({ vaults, imageVersions }) {
   const { t } = useTranslation(['common', 'vaults'])
-  // The social image should show a vault you can still fund, not one already released.
-  const firstVault = Object.keys(vaultsByStatus(vaults, 'locked'))[0] || Object.keys(vaults)[0]
+  // The social image should show a vault you can still fund, not one already released. Between
+  // vaults, the most recently released one (/vaults is target-ascending, so the last unlocked).
+  const firstVault =
+    Object.keys(vaultsByStatus(vaults, 'locked'))[0] ||
+    Object.keys(vaultsByStatus(vaults, 'unlocked')).pop() ||
+    Object.keys(vaults)[0]
 
   return (
     <Page>

@@ -97,6 +97,11 @@
   }
 }
 
+// Between vaults the released ones move up into the slot the locked ones normally fill.
+.pastVaultsTop {
+  padding-top: 0;
+}
+
 .vaultWrapper {
   position: relative;
   overflow: hidden;
