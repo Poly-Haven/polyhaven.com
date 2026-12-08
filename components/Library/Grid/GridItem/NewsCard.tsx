@@ -9,8 +9,33 @@ import { useSiteImg } from 'contexts/ImageVersionsContext'
 import { withParams, withoutQuery } from 'utils/cdn'
 import styles from './NewsCard.module.scss'
 
-const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, link, isMobile, important, flags }) => {
+// `{when}` in a card's text is replaced by the time until the card's `when` (UTC ISO), relative to the visitor, so
+// nobody has to convert a time zone. English, like the rest of the card text. Kept in step with admin's
+// utils/newsCards.ts (relativeWhen / renderWhen), whose editor previews it and validates its length.
+const WHEN_TOKEN = '{when}'
+const relativeWhen = (when: string, now: number): string => {
+  const diff = Date.parse(when) - now
+  if (isNaN(diff) || diff <= 0) return 'soon'
+  const minutes = Math.ceil(diff / 60000)
+  if (minutes < 60) return minutes === 1 ? 'in 1 minute' : `in ${minutes} minutes`
+  const hours = Math.round(diff / 3600000)
+  if (hours <= 48) return hours === 1 ? 'in 1 hour' : `in ${hours} hours`
+  return `in ${Math.round(diff / 86400000)} days`
+}
+const renderWhen = (text: string, when: string | null, now: number): string =>
+  text && text.includes(WHEN_TOKEN) ? text.split(WHEN_TOKEN).join(when ? relativeWhen(when, now) : 'soon') : text
+
+export const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, link, isMobile, important, flags, when = null }) => {
   const [pause, setPause] = useState(false)
+  // Re-render every 30 s while {when} is on screen, so "in 40 minutes" doesn't go stale on an open tab.
+  const usesWhen = `${topText}${bottomText}`.includes(WHEN_TOKEN)
+  const [clock, setClock] = useState(() => Date.now())
+  useEffect(() => {
+    if (!usesWhen) return
+    setClock(Date.now())
+    const t = setInterval(() => setClock(Date.now()), 30000)
+    return () => clearInterval(t)
+  }, [usesWhen])
   const keyPause = `newsPause__${newsKey}`
   const [hide, setHide] = useState(false)
   const keyHide = `newsHide__${newsKey}`
@@ -72,7 +97,7 @@ const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, link, i
       <div className={styles.topText}>
         <div className={styles.spacer} />
         <img src="/Logo 256.png" alt="" />
-        {topText}
+        {renderWhen(topText, when, clock)}
         <div className={styles.spacer} />
         {pausedImg && !isMobile ? (
           pause ? (
@@ -139,8 +164,8 @@ const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, link, i
           </video>
         )}
       </Link>
-      <Link href={link} className={styles.bottomText}>
-        {bottomText}
+      <Link href={link} className={styles.bottomText} target="_blank">
+        {renderWhen(bottomText, when, clock)}
       </Link>
     </div>
   )
@@ -190,6 +215,7 @@ const NewsCard = ({ isMobile }) => {
       isMobile={isMobile}
       important={news.important}
       flags={news.flags}
+      when={news.when || null}
     />
   )
 }
