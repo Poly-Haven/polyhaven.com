@@ -25,10 +25,34 @@ const relativeWhen = (when: string, now: number): string => {
 const renderWhen = (text: string, when: string | null, now: number): string =>
   text && text.includes(WHEN_TOKEN) ? text.split(WHEN_TOKEN).join(when ? relativeWhen(when, now) : 'soon') : text
 
-export const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, link, isMobile, important, flags, when = null }) => {
+// Red pill on the thumbnail for a stream that is live or about to be. Driven by admin's YouTube cron, which gives each
+// phase of a video its own card (`auto.phase`). An upcoming stream's card goes up 48 h ahead, but "LIVE SOON" only
+// shows from 8 h before its start (`when`), and stays past it until the stream goes live. Kept in step with admin's
+// components/NewsCards/NewsCardPreview.tsx.
+const SOON_BADGE_MS = 8 * 3600e3
+const liveBadgeOf = (phase: string | null, when: string | null, now: number): string | null => {
+  if (phase === 'live') return 'LIVE NOW'
+  if (phase === 'soon' && when && Date.parse(when) - now <= SOON_BADGE_MS) return 'LIVE SOON'
+  return null
+}
+
+export const DisplayNewsCard = ({
+  newsKey,
+  topText,
+  img,
+  pausedImg,
+  bottomText,
+  link,
+  isMobile,
+  important,
+  flags,
+  when = null,
+  livePhase = null,
+}) => {
   const [pause, setPause] = useState(false)
-  // Re-render every 30 s while {when} is on screen, so "in 40 minutes" doesn't go stale on an open tab.
-  const usesWhen = `${topText}${bottomText}`.includes(WHEN_TOKEN)
+  // Re-render every 30 s while {when} is on screen, so "in 40 minutes" doesn't go stale on an open tab, and on an
+  // upcoming stream's card, so "LIVE SOON" appears 8 h out.
+  const usesWhen = `${topText}${bottomText}`.includes(WHEN_TOKEN) || livePhase === 'soon'
   const [clock, setClock] = useState(() => Date.now())
   useEffect(() => {
     if (!usesWhen) return
@@ -36,6 +60,7 @@ export const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, 
     const t = setInterval(() => setClock(Date.now()), 30000)
     return () => clearInterval(t)
   }, [usesWhen])
+  const liveBadge = liveBadgeOf(livePhase, when, clock)
   const keyPause = `newsPause__${newsKey}`
   const [hide, setHide] = useState(false)
   const keyHide = `newsHide__${newsKey}`
@@ -141,6 +166,12 @@ export const DisplayNewsCard = ({ newsKey, topText, img, pausedImg, bottomText, 
             alt=""
           />
         )}
+        {liveBadge && (
+          <span className={styles.live}>
+            <span className={styles.liveDot} />
+            {liveBadge}
+          </span>
+        )}
         {flagImg && <img src={flagImg} className={`${styles.flag} ${!pause && !isMobile ? styles.flagAnim : ''}`} />}
         {flagImg && !pause && !isMobile && (
           <video
@@ -216,6 +247,7 @@ const NewsCard = ({ isMobile }) => {
       important={news.important}
       flags={news.flags}
       when={news.when || null}
+      livePhase={news.auto?.phase || null}
     />
   )
 }

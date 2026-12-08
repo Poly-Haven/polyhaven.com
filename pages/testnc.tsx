@@ -15,14 +15,14 @@ const YT = {
   img: 'https://i.ytimg.com/vi/m6YCeOhorzo/maxresdefault.jpg',
   link: 'https://www.youtube.com/watch?v=m6YCeOhorzo',
 }
-const YT_SAMPLES: { label: string; top?: string; bottom: string; offset?: number }[] = [
+const YT_SAMPLES: { label: string; top?: string; bottom: string; offset?: number; phase?: string }[] = [
   { label: 'New upload', bottom: '▶ Watch the video' },
   { label: 'A long title, as the cron cuts it (40 max)', top: 'A very long title about photogrammetry…', bottom: '▶ Watch the video' },
-  { label: 'Stream starts in 38 minutes', bottom: '▶ Watch live {when}', offset: 38 * 60e3 },
-  { label: 'Stream starts in 5 hours', bottom: '▶ Watch live {when}', offset: 5 * 3600e3 },
-  { label: 'Stream starts in 36 hours', bottom: '▶ Watch live {when}', offset: 36 * 3600e3 },
-  { label: 'Stream started 10 min ago, not live yet', bottom: '▶ Watch live {when}', offset: -10 * 60e3 },
-  { label: 'Stream live now', bottom: '▶ Watch live now' },
+  { label: 'Stream starts in 38 minutes', bottom: '▶ Watch live {when}', offset: 38 * 60e3, phase: 'soon' },
+  { label: 'Stream starts in 5 hours', bottom: '▶ Watch live {when}', offset: 5 * 3600e3, phase: 'soon' },
+  { label: 'Stream starts in 36 hours (no badge until 8 h out)', bottom: '▶ Watch live {when}', offset: 36 * 3600e3, phase: 'soon' },
+  { label: 'Stream started 10 min ago, not live yet', bottom: '▶ Watch live {when}', offset: -10 * 60e3, phase: 'soon' },
+  { label: 'Stream live now', bottom: '▶ Watch live now', phase: 'live' },
   { label: 'Stream replay', bottom: '▶ Watch the replay' },
 ]
 
@@ -50,6 +50,7 @@ function YoutubeSamples() {
               important={false}
               flags={[]}
               when={s.offset === undefined ? null : new Date(t0 + s.offset).toISOString()}
+              livePhase={s.phase || null}
             />
           </div>
         ))}
