@@ -16,7 +16,7 @@ const SAME_AS = [
   'https://www.youtube.com/c/PolyHaven',
   'https://www.instagram.com/polyhaven',
   'https://www.facebook.com/polyhaven',
-  'https://masto.ai/@polyhaven',
+  'https://social.polyhaven.com/@polyhaven',
   'https://github.com/Poly-Haven',
   'https://blog.polyhaven.com',
 ]

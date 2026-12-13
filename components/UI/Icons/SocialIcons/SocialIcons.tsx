@@ -24,7 +24,7 @@ const SocialIcons = () => {
       <a href="https://www.patreon.com/polyhaven" aria-label="Patreon">
         <SiPatreon />
       </a>
-      <a rel="me" href="https://masto.ai/@polyhaven" aria-label="Mastodon">
+      <a rel="me" href="https://social.polyhaven.com/@polyhaven" aria-label="Mastodon">
         <SiMastodon />
       </a>
       <a rel="me" href="https://bsky.app/profile/polyhaven.com" aria-label="Bluesky">
