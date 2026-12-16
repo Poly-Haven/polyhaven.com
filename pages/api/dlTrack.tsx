@@ -1,3 +1,5 @@
+import { apiFetch } from 'utils/apiFetch'
+
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -19,7 +21,7 @@ const Route = async (req, res) => {
   data.key = process.env.DL_KEY
 
   let returnData = { message: 'Failed to track.' }
-  await fetch(`https://api.polyhaven.com/dl_track`, {
+  await apiFetch(`https://api.polyhaven.com/dl_track`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

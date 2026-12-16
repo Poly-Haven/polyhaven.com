@@ -1,5 +1,6 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
+import { apiFetch } from 'utils/apiFetch'
 require('dotenv').config()
 
 const ACTIONS = ['status', 'subscribe', 'unsubscribe']
@@ -34,7 +35,7 @@ const Route = async (req, res) => {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
 
   try {
-    const apiRes = await fetch(`${baseUrl}/newsletter_account`, {
+    const apiRes = await apiFetch(`${baseUrl}/newsletter_account`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

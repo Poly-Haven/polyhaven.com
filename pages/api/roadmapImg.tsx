@@ -1,5 +1,6 @@
 import { ImageResponse } from '@vercel/og'
 import { NextRequest } from 'next/server'
+import { apiFetch } from 'utils/apiFetch'
 
 export const config = {
   runtime: 'edge',
@@ -31,7 +32,7 @@ export default async function handler(req: NextRequest) {
 
     // Get roadmap data
     const url = `https://api.polyhaven.com/milestones`
-    const data: RoadmapData = await fetch(url).then((response) =>
+    const data: RoadmapData = await apiFetch(url).then((response) =>
       response.ok ? response.json() : { milestones: [], numPatrons: 0 }
     )
 

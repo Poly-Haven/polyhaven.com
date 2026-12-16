@@ -2,6 +2,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 import TextPage from 'components/Layout/TextPage/TextPage'
 import Popularity from 'components/Stats/Popularity/Popularity'
+import { apiFetch } from 'utils/apiFetch'
 
 export default function HomePage({ finances }) {
   return (
@@ -27,7 +28,7 @@ export async function getServerSideProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
   let error = null
 
-  const finances = await fetch(`${baseUrl}/finances`)
+  const finances = await apiFetch(`${baseUrl}/finances`)
     .then(handleErrors)
     .then((response) => response.json())
     .catch((e) => (error = e))

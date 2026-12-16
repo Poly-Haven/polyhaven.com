@@ -3,6 +3,7 @@ import crypto from 'crypto'
 require('dotenv').config()
 
 import patreon_tiers from 'constants/patreon_tiers.json'
+import { apiFetch } from 'utils/apiFetch'
 
 // The Patreon reward a member must hold to watch course videos. Granted by the $7
 // "Course Access" tier and up - see constants/patreon_tiers.json (and keep the api's
@@ -50,7 +51,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -96,7 +97,7 @@ const Route = async (req, res) => {
   }
 
   // Resolve the lecture's Bunny video id from the course data (the allow-list).
-  const course = await fetch(`${baseUrl}/courses/${courseId}`)
+  const course = await apiFetch(`${baseUrl}/courses/${courseId}`)
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null)
 

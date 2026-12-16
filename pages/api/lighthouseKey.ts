@@ -1,6 +1,7 @@
 import { getSession } from '@auth0/nextjs-auth0'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
+import { apiFetch } from 'utils/apiFetch'
 
 // Proxy for the unlisted Project Lighthouse Steam key page (pages/lighthouse-key.tsx) to api's
 // /lighthouse_key, signing the Patreon user ID from the session the same way patronInfo does.
@@ -10,7 +11,7 @@ import crypto from 'crypto'
 const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
 
 const forward = async (res: NextApiResponse, path: string, body: object) => {
-  const apiRes = await fetch(`${baseUrl}/lighthouse_key${path}`, {
+  const apiRes = await apiFetch(`${baseUrl}/lighthouse_key${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

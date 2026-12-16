@@ -4,6 +4,7 @@ import Markdown from 'markdown-to-jsx'
 import LinkText from 'components/LinkText/LinkText'
 
 import TextPage from 'components/Layout/TextPage/TextPage'
+import { apiFetch } from 'utils/apiFetch'
 
 const LicensePage = (props) => {
   const { t: t_c } = useTranslation('common')
@@ -88,7 +89,7 @@ const LicensePage = (props) => {
 export async function getStaticProps({ locale }) {
   let error = null
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const termsOfService = await fetch(`${baseUrl}/text/terms_of_service`)
+  const termsOfService = await apiFetch(`${baseUrl}/text/terms_of_service`)
     .then((response) => response.json())
     .catch((e) => (error = e))
 

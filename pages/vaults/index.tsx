@@ -7,6 +7,7 @@ import Head from 'components/Head/Head'
 import Page from 'components/Layout/Page/Page'
 import VaultLanding from 'components/Vaults/VaultLanding'
 import { vaultsByStatus } from 'utils/vaults'
+import { apiFetch } from 'utils/apiFetch'
 
 export default function CollectionsPage({ vaults, imageVersions }) {
   const { t } = useTranslation(['common', 'vaults'])
@@ -42,7 +43,7 @@ export async function getStaticProps({ locale }) {
 
   // Let failures throw: on revalidation that keeps the last good page, where the caught Error used
   // to be returned as the `vaults` prop.
-  const vaults = await fetch(`${baseUrl}/vaults`)
+  const vaults = await apiFetch(`${baseUrl}/vaults`)
     .then(handleErrors)
     .then((response) => response.json())
 

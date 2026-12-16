@@ -3,6 +3,7 @@ import fs from 'fs'
 
 import { removeExtension } from 'utils/stringUtils'
 import { assetImg } from 'utils/cdn'
+import { apiFetch } from 'utils/apiFetch'
 import taxonomy from 'constants/taxonomy.json'
 import assetTypes from 'constants/asset_types.json'
 
@@ -49,7 +50,7 @@ export const getServerSideProps = async ({ res }) => {
   // assets sit under an arbitrary taxonomy node is more machinery than a lastmod is worth.
   const newestByType = {}
   // Assets
-  await fetch(`${apiUrl}/assets`)
+  await apiFetch(`${apiUrl}/assets`)
     .then((response) => response.json())
     .then((resdata) => {
       for (const [slug, info] of Object.entries(resdata)) {
@@ -70,7 +71,7 @@ export const getServerSideProps = async ({ res }) => {
     })
 
   // Course landing pages (the lecture pages themselves are gated, so they stay out).
-  await fetch(`${apiUrl}/courses`)
+  await apiFetch(`${apiUrl}/courses`)
     .then((response) => response.json())
     .then((resdata) => {
       for (const [id, course] of Object.entries(resdata)) {
@@ -91,7 +92,7 @@ export const getServerSideProps = async ({ res }) => {
       { path: 'collections', endpoint: '/collections' },
       { path: 'vaults', endpoint: '/vaults' },
     ].map(({ path, endpoint }) =>
-      fetch(`${apiUrl}${endpoint}`)
+      apiFetch(`${apiUrl}${endpoint}`)
         .then((response) => response.json())
         .then((resdata) => {
           for (const id of Object.keys(resdata)) {

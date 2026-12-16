@@ -1,5 +1,6 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
+import { apiFetch } from 'utils/apiFetch'
 
 import Head from 'components/Head/Head'
 import Page from 'components/Layout/Page/Page'
@@ -34,7 +35,7 @@ export async function getServerSideProps(context) {
   const courseId = String(context.params.course)
   if (!/^[a-zA-Z0-9_-]+$/.test(courseId)) return { notFound: true }
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const course = await fetch(`${baseUrl}/courses/${courseId}`)
+  const course = await apiFetch(`${baseUrl}/courses/${courseId}`)
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null)
 

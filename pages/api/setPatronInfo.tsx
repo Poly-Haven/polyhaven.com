@@ -1,5 +1,6 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
+import { apiFetch } from 'utils/apiFetch'
 require('dotenv').config()
 
 const USER_EDITABLE_FIELDS = ['anon', 'display_name', 'auto_sponsor', 'notify_email', 'url']
@@ -27,7 +28,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',

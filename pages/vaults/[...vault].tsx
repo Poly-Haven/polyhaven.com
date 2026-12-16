@@ -5,6 +5,7 @@ import { cdnUrl } from 'utils/cdn'
 import Head from 'components/Head/Head'
 import Library from 'components/Library/Library'
 import { isUpcomingVault } from 'utils/vaults'
+import { apiFetch } from 'utils/apiFetch'
 
 import asset_types from 'constants/asset_types.json'
 
@@ -53,7 +54,7 @@ export async function getServerSideProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
   let error = null
 
-  const vaults = await fetch(`${baseUrl}/vaults`)
+  const vaults = await apiFetch(`${baseUrl}/vaults`)
     .then(handleErrors)
     .then((response) => response.json())
     .catch((e) => (error = e))

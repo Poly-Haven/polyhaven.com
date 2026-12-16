@@ -2,6 +2,7 @@ import { ImageResponse } from '@vercel/og'
 import { NextRequest } from 'next/server'
 
 import { assetImg } from 'utils/cdn'
+import { apiFetch } from 'utils/apiFetch'
 
 export const config = {
   runtime: 'edge',
@@ -37,7 +38,7 @@ export default async function handler(req: NextRequest) {
     if (categories) {
       url += `&c=${categories}`
     }
-    const data = await fetch(url).then((response) => (response.ok ? response.json() : {}))
+    const data = await apiFetch(url).then((response) => (response.ok ? response.json() : {}))
     const sortedKeys = Object.keys(data)
       .sort(function (a, b) {
         return data[b].download_count - data[a].download_count

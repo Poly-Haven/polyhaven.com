@@ -1,5 +1,6 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
+import { apiFetch } from 'utils/apiFetch'
 import { useTranslation } from 'next-i18next'
 import Head from 'components/Head/Head'
 import Link from 'next/link'
@@ -49,7 +50,7 @@ export async function getStaticProps(context) {
   let error = null
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
   // The most popular renders, and the cursor GalleryFeed continues from with the rest.
-  const data = await fetch(`${baseUrl}/gallery/top?limit=60`)
+  const data = await apiFetch(`${baseUrl}/gallery/top?limit=60`)
     .then((response) => response.json())
     .catch((e) => (error = e))
 

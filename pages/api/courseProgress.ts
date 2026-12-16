@@ -1,5 +1,6 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
+import { apiFetch } from 'utils/apiFetch'
 require('dotenv').config()
 
 // Reads (POST) and writes (PATCH) the caller's course progress. Validates the
@@ -22,7 +23,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/course_progress`, {
+  await apiFetch(`${baseUrl}/course_progress`, {
     method,
     headers: {
       'Content-Type': 'application/json',

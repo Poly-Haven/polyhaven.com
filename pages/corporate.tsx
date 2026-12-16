@@ -8,6 +8,7 @@ import { subMonths, startOfMonth, endOfMonth, differenceInYears, startOfHour } f
 import { MdCloudDownload, MdCropFree, MdLink, MdInfo } from 'react-icons/md'
 
 import { timeago, fixTzOffset, isoDay } from 'utils/dateUtils'
+import { apiFetch } from 'utils/apiFetch'
 
 import InfoBlock from 'components/Layout/InfoBlock/InfoBlock'
 import TextPage from 'components/Layout/TextPage/TextPage'
@@ -204,7 +205,7 @@ export async function getStaticProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
 
   // Patron count
-  const patrons = await fetch(`${baseUrl}/patrons`)
+  const patrons = await apiFetch(`${baseUrl}/patrons`)
     .then(handleErrors)
     .then((response) => response.json())
 
@@ -213,7 +214,7 @@ export async function getStaticProps(context) {
   const monthAgo = subMonths(now, 1)
   const dateFrom = isoDay(fixTzOffset(startOfMonth(monthAgo)))
   const dateTo = isoDay(fixTzOffset(endOfMonth(monthAgo)))
-  const dailyDownloads = await fetch(
+  const dailyDownloads = await apiFetch(
     `${baseUrl}/stats/downloads?type=ALL&slug=ALL&date_from=${dateFrom}&date_to=${dateTo}`
   )
     .then(handleErrors)
@@ -224,7 +225,7 @@ export async function getStaticProps(context) {
   }
 
   // Traffic
-  const traffic = await fetch(`${baseUrl}/stats/cfmonth`)
+  const traffic = await apiFetch(`${baseUrl}/stats/cfmonth`)
     .then(handleErrors)
     .then((response) => response.json())
 

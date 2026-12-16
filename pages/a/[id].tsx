@@ -7,6 +7,7 @@ import { assetImg } from 'utils/cdn'
 import { vaultOf, vaultStatus } from 'utils/vaults'
 import { releaseStateOf } from 'utils/dateUtils'
 import { ancestorsOf, nodeFromPath } from 'utils/taxonomy'
+import { apiFetch } from 'utils/apiFetch'
 import asset_types from 'constants/asset_types.json'
 
 import AssetPage from 'components/AssetPage/AssetPage'
@@ -38,7 +39,7 @@ const fetchOncePerBuild = (path) => {
   if (cached) {
     return cached
   }
-  const request = fetch(`${apiBase}${path}`)
+  const request = apiFetch(`${apiBase}${path}`)
     .then(handleErrors)
     .then((response) => response.json())
   buildCache.set(path, request)
@@ -129,7 +130,7 @@ export async function getStaticProps(context) {
   let infoError = null
 
   const fetchInfo = () =>
-    fetch(`${baseUrl}/info/${id}`)
+    apiFetch(`${baseUrl}/info/${id}`)
       .then(handleErrors)
       .then((response) => response.json())
 
@@ -139,7 +140,7 @@ export async function getStaticProps(context) {
 
   const statsRequest = isBuild
     ? fetchOncePerBuild('/stats/post_download')
-    : fetch(`${baseUrl}/stats/post_download`)
+    : apiFetch(`${baseUrl}/stats/post_download`)
         .then(handleErrors)
         .then((response) => response.json())
 
@@ -147,7 +148,7 @@ export async function getStaticProps(context) {
   // the full /vaults map carries a slug list per vault, which would land in every page's
   // __NEXT_DATA__ for nothing. Its catch is deliberately its own and swallows to null - feeding the
   // shared `error` below would turn a /vaults blip into a data-less render on *every* asset page.
-  const vaultsRequest = (isBuild ? fetchOncePerBuild('/vaults') : fetch(`${baseUrl}/vaults`).then(handleErrors).then((r) => r.json())).catch(
+  const vaultsRequest = (isBuild ? fetchOncePerBuild('/vaults') : apiFetch(`${baseUrl}/vaults`).then(handleErrors).then((r) => r.json())).catch(
     () => null
   )
 
@@ -155,11 +156,11 @@ export async function getStaticProps(context) {
   // Each keeps its own catch, so no promise here can reject and fail the whole set.
   let [info, files, renders, postDownloadStats, vaults] = await Promise.all([
     infoRequest.catch((e) => (infoError = error = e)),
-    fetch(`${baseUrl}/files/${id}`)
+    apiFetch(`${baseUrl}/files/${id}`)
       .then(handleErrors)
       .then((response) => response.json())
       .catch((e) => (error = e)),
-    fetch(`${baseUrl}/renders/${id}`)
+    apiFetch(`${baseUrl}/renders/${id}`)
       .then(handleErrors)
       .then((response) => response.json())
       .catch((e) => (error = e)),
@@ -267,7 +268,7 @@ export async function getStaticProps(context) {
 
 export async function getStaticPaths() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const data = await fetch(`${baseUrl}/assets`)
+  const data = await apiFetch(`${baseUrl}/assets`)
     .then(handleErrors)
     .then((response) => response.json())
     .catch((e) => console.log(e))

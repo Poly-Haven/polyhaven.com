@@ -1,6 +1,7 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
 import { cdnUrl } from 'utils/cdn'
+import { apiFetch } from 'utils/apiFetch'
 
 import Head from 'components/Head/Head'
 import Library from 'components/Library/Library'
@@ -53,7 +54,7 @@ export async function getServerSideProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
   let error = null
 
-  const collections = await fetch(`${baseUrl}/collections`)
+  const collections = await apiFetch(`${baseUrl}/collections`)
     .then(handleErrors)
     .then((response) => response.json())
     .catch((e) => (error = e))

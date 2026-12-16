@@ -2,6 +2,7 @@ import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
 import { XMLParser } from 'fast-xml-parser'
 import { isEmail } from 'validator'
+import { apiFetch } from 'utils/apiFetch'
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -31,7 +32,7 @@ const Route = async (req, res) => {
     message: 'Unknown error',
   }
 
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -92,7 +93,7 @@ const Route = async (req, res) => {
     })
 
   if (!returnData.error) {
-    await fetch(`${baseUrl}/patron_info`, {
+    await apiFetch(`${baseUrl}/patron_info`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

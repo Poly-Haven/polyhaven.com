@@ -4,6 +4,7 @@ import Head from 'components/Head/Head'
 import Page from 'components/Layout/Page/Page'
 import { MapHdri, toMapHdri } from 'components/Map/mapData'
 import { getImageVersions } from 'utils/imageVersions'
+import { apiFetch } from 'utils/apiFetch'
 
 import dynamic from 'next/dynamic'
 const Map = dynamic(() => import('../components/Map/Map'), {
@@ -33,7 +34,7 @@ const round = (n: number) => Math.round(n * 1e4) / 1e4
 
 export const getStaticProps = async (ctx) => {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const data = await fetch(`${baseUrl}/assets?t=hdris&future=true`)
+  const data = await apiFetch(`${baseUrl}/assets?t=hdris&future=true`)
     .then(handleErrors)
     .then((response) => response.json())
     .catch((e) => console.log(e))

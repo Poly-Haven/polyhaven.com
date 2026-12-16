@@ -9,6 +9,7 @@ import CourseNav from 'components/Courses/CourseNav'
 import CourseInfo from 'components/Courses/CourseInfo'
 import { useCourseProgress } from 'utils/courseProgress'
 import { getAutoplay, setAutoplay } from 'utils/courseProgressLocal'
+import { apiFetch } from 'utils/apiFetch'
 import styles from 'components/Courses/Courses.module.scss'
 
 const LecturePage = ({ course, lecture }) => {
@@ -75,7 +76,7 @@ export async function getServerSideProps(context) {
   const courseId = String(context.params.course)
   if (!/^[a-zA-Z0-9_-]+$/.test(courseId)) return { notFound: true }
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const course = await fetch(`${baseUrl}/courses/${courseId}`)
+  const course = await apiFetch(`${baseUrl}/courses/${courseId}`)
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null)
 

@@ -3,6 +3,7 @@ import Head from 'components/Head/Head'
 import { subMonths, startOfMonth, endOfMonth } from 'date-fns'
 
 import { fixTzOffset, isoDay } from 'utils/dateUtils'
+import { apiFetch } from 'utils/apiFetch'
 
 import asset_types from 'constants/asset_types.json'
 
@@ -63,7 +64,7 @@ export async function getStaticProps(context) {
 
   const fetchData = async (url) => {
     try {
-      const response = await fetch(url)
+      const response = await apiFetch(url)
       await handleErrors(response)
       return response.json()
     } catch (e) {

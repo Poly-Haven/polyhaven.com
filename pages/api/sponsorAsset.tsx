@@ -1,5 +1,6 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
+import { apiFetch } from 'utils/apiFetch'
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -23,7 +24,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -77,7 +78,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/sponsor`, {
+  await apiFetch(`${baseUrl}/sponsor`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -101,7 +102,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',

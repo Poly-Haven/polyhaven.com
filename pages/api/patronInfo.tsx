@@ -3,6 +3,7 @@ import crypto from 'crypto'
 require('dotenv').config()
 
 import patreon_tiers from 'constants/patreon_tiers.json'
+import { apiFetch } from 'utils/apiFetch'
 
 const Route = async (req, res) => {
   let data = req.body
@@ -23,7 +24,7 @@ const Route = async (req, res) => {
     error: '500',
     message: 'Unknown error',
   }
-  await fetch(`${baseUrl}/patron_info`, {
+  await apiFetch(`${baseUrl}/patron_info`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

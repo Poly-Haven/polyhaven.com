@@ -11,6 +11,7 @@ import { assetTypeName } from 'utils/assetTypeName'
 import asset_types from 'constants/asset_types.json'
 import { hasTaxonomy, nodeFromSlugSegments, nodeFromPath, ancestorsOf, categoryLabel } from 'utils/taxonomy'
 import { resolveLegacyRedirect, safeDecode } from 'utils/legacyRedirect'
+import { apiFetch } from 'utils/apiFetch'
 import { buildLibraryJsonLd } from 'components/Library/librarySeo'
 
 const LibraryPage = (props) => {
@@ -159,7 +160,7 @@ export async function getServerSideProps(context) {
 
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
 
-  const collections = await fetch(`${baseUrl}/collections`)
+  const collections = await apiFetch(`${baseUrl}/collections`)
     .then(handleErrors)
     .then((response) => response.json())
   const collectionNames = {}

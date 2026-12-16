@@ -1,5 +1,6 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
+import { apiFetch } from 'utils/apiFetch'
 import Link from 'next/link'
 
 import { MdUnarchive } from 'react-icons/md'
@@ -211,7 +212,7 @@ function handleErrors(response) {
 export async function getStaticProps({ locale }) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
 
-  const authors = await fetch(`${baseUrl}/authors`)
+  const authors = await apiFetch(`${baseUrl}/authors`)
     .then(handleErrors)
     .then((response) => response.json())
 

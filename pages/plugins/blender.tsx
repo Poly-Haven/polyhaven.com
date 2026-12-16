@@ -1,5 +1,6 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
+import { apiFetch } from 'utils/apiFetch'
 import { useTranslation } from 'next-i18next'
 
 import TextPage from 'components/Layout/TextPage/TextPage'
@@ -32,10 +33,10 @@ export async function getStaticProps({ locale }) {
   // Let failures throw: on revalidation that keeps the last good page, where the caught Error used
   // to leave numAssets undefined, which Next refuses to serialise.
   const [data, changelog] = await Promise.all([
-    fetch(`${baseUrl}/categories/all?future=true`)
+    apiFetch(`${baseUrl}/categories/all?future=true`)
       .then(handleErrors)
       .then((response) => response.json()),
-    fetch(`${baseUrl}/changelog/blender`)
+    apiFetch(`${baseUrl}/changelog/blender`)
       .then(handleErrors)
       .then((response) => response.json()),
   ])

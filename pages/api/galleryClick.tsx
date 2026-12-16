@@ -1,3 +1,5 @@
+import { apiFetch } from 'utils/apiFetch'
+
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -6,7 +8,7 @@ const Route = async (req, res) => {
 
   let returnData = { message: 'Failed to track.' }
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  await fetch(`${baseUrl}/gallery_click`, {
+  await apiFetch(`${baseUrl}/gallery_click`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

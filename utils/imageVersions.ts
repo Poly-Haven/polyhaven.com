@@ -1,3 +1,5 @@
+import { apiFetch } from 'utils/apiFetch'
+
 // Versions for every image that is NOT attached to an asset: site_images/, vaults/, collections/,
 // corporate_sponsors/, people/ and misc/. Asset images take their version from the asset's own
 // `img_version` field instead, which arrives with the asset data and needs no separate fetch.
@@ -19,7 +21,7 @@ const isBuild = process.env.NEXT_PHASE === 'phase-production-build'
 let buildCache: Promise<ImageVersions> | null = null
 
 const fetchVersions = (): Promise<ImageVersions> =>
-  fetch(`${apiBase}/image_versions`)
+  apiFetch(`${apiBase}/image_versions`)
     .then((response) => (response.ok ? response.json() : {}))
     // Never fail a page over this. An empty manifest means unversioned image URLs, which is the
     // behaviour that predates it - a stale image is a far better outcome than a 500.

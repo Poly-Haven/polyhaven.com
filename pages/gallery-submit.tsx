@@ -2,6 +2,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { useTranslation } from 'next-i18next'
 import TextPage from 'components/Layout/TextPage/TextPage'
 import GallerySubmit from 'components/Gallery/GallerySubmit'
+import { apiFetch } from 'utils/apiFetch'
 
 export default function GalleryPage(props) {
   const { t } = useTranslation(['common', 'gallery'])
@@ -24,7 +25,7 @@ function handleErrors(response) {
 // page in place, where partial props rendered a crash.
 export async function getStaticProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
-  const assets = await fetch(`${baseUrl}/assets?future=true`)
+  const assets = await apiFetch(`${baseUrl}/assets?future=true`)
     .then(handleErrors)
     .then((response) => response.json())
 
