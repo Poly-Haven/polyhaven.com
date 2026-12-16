@@ -8,8 +8,9 @@ import Button from 'components/UI/Button/Button'
 import InfoBox from 'components/UI/InfoBox/InfoBox'
 import styles from 'components/Layout/TextPage/TextPage.module.scss'
 
-const EXAMPLE_CURL = 'curl -H "User-Agent: MyAssetBrowser/1.0" https://api.polyhaven.com/assets'
-const EXAMPLE_FILES_CURL = 'curl -H "User-Agent: MyAssetBrowser/1.0" https://api.polyhaven.com/files/sunset_jhbcentral'
+const EXAMPLE_USER_AGENT = 'MyApp/1.0 (https://example.com/my-app; archviz scene builder)'
+const EXAMPLE_CURL = `curl -H "User-Agent: ${EXAMPLE_USER_AGENT}" https://api.polyhaven.com/assets`
+const EXAMPLE_FILES_CURL = `curl -H "User-Agent: ${EXAMPLE_USER_AGENT}" https://api.polyhaven.com/files/sunset_jhbcentral`
 
 const EXAMPLE_CREDIT =
   '3D assets from Poly Haven (https://polyhaven.com), free and CC0 thanks to donations: https://polyhaven.com/support-us'
@@ -314,8 +315,29 @@ const APIPage = () => {
 
         <h3>3. ⚠️ Unique User-Agent required</h3>
         <p>
-          All requests to the API require a <strong>unique User-Agent</strong> header, such as your application name, so
-          that we may track your usage.
+          All requests to the API require a <strong>unique User-Agent</strong> header with the name of your app or
+          project, so that we may track your usage. This is the format we recommend:
+        </p>
+        <CodeBlock lang="text" code={EXAMPLE_USER_AGENT} />
+        <ul>
+          <li>
+            <strong>Name</strong> (required) - your app or project, and its version if it has one.
+          </li>
+          <li>
+            <strong>Link</strong> - a website or repository, or an email address if you don't have either, so that we
+            can get in touch if something breaks.
+          </li>
+          <li>
+            <strong>Purpose</strong> - a few words about what you're making or what the assets are for.
+          </li>
+        </ul>
+        <p>
+          Only the name is required, but the rest really helps us understand who uses the library and what they need
+          from it.
+        </p>
+        <p>
+          Please use your own details rather than copying the example. <code>MyApp</code>, or the default name of a tool
+          like <code>curl</code>, <code>node</code> or <code>python-requests</code>, doesn't tell us who you are.
         </p>
         <p>For example:</p>
         <CodeBlock lang="curl" code={EXAMPLE_CURL} />

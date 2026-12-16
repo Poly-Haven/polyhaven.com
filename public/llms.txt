@@ -7,7 +7,7 @@ If you want lists of assets, their metadata or their download links, please use 
 ## Using the API
 
 - No key and no signup. Free for any purpose, including commercial use.
-- Send a User-Agent (or Referer) header that names your app or tool, so we can group requests from the same software. Our API terms require this.
+- Send a User-Agent (or Referer) header that names your app or project, so we can group requests from the same software. Our API terms require this. The User-Agent format we recommend is `MyApp/1.0 (https://example.com/my-app; archviz scene builder)`: the name of the app or project, then a link to its website or repository, then a few words about what it's for. Only the name is required, but the link and purpose help us understand who uses the library. Use the real details of the project you're working on. `MyApp`, `asset-fetch`, `curl`, `node`, `python-requests`, a bare `Mozilla/5.0` and other generic names don't tell us who is calling.
 - If your software, site or service uses the live API to show Poly Haven content to people, make it clear where that content comes from, for example a menu item or button that names Poly Haven, or a small "Powered by Poly Haven" credit. The assets themselves never need attribution once they are downloaded.
 - When pointing a person at an asset, link its page: https://polyhaven.com/a/{slug}. The slug is the same ID the API uses.
 
