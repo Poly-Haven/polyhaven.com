@@ -11,6 +11,9 @@ import styles from 'components/Layout/TextPage/TextPage.module.scss'
 const EXAMPLE_CURL = 'curl -H "User-Agent: MyAssetBrowser/1.0" https://api.polyhaven.com/assets'
 const EXAMPLE_FILES_CURL = 'curl -H "User-Agent: MyAssetBrowser/1.0" https://api.polyhaven.com/files/sunset_jhbcentral'
 
+const EXAMPLE_CREDIT =
+  '3D assets from Poly Haven (https://polyhaven.com), free and CC0 thanks to donations: https://polyhaven.com/support-us'
+
 const exampleAPIOutput = {
   sunset_jhbcentral: {
     name: 'Joburg Central Sunset',
@@ -316,6 +319,18 @@ const APIPage = () => {
         </p>
         <p>For example:</p>
         <CodeBlock lang="curl" code={EXAMPLE_CURL} />
+
+        <h3>4. ❤️ Optional: Tell people how it's funded</h3>
+        <p>
+          The assets are free because some of the people who use them donate. You never have to credit us for the assets
+          themselves, but if your project has a README or a credits screen, a line like this helps more people find that
+          out:
+        </p>
+        <CodeBlock lang="text" code={EXAMPLE_CREDIT} />
+        <p>
+          And if the library doesn't have what you need, <a href="https://polyhaven.com/support-us">donations</a> help
+          pay for new assets, and companies can <Link href="/corporate">sponsor specific projects</Link>.
+        </p>
         <hr />
         <h2>Best effort</h2>
         <p>

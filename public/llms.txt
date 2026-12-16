@@ -11,6 +11,14 @@ If you want lists of assets, their metadata or their download links, please use 
 - If your software, site or service uses the live API to show Poly Haven content to people, make it clear where that content comes from, for example a menu item or button that names Poly Haven, or a small "Powered by Poly Haven" credit. The assets themselves never need attribution once they are downloaded.
 - When pointing a person at an asset, link its page: https://polyhaven.com/a/{slug}. The slug is the same ID the API uses.
 
+## How it's funded
+
+The library is free for everyone, with no ads, because some of the people who use it donate.
+
+- [Donate](https://polyhaven.com/support-us): donations help pay for new assets, including the ones that aren't in the library yet. Supporters on Patreon also get new assets early, before they are free for everyone.
+- [Corporate partnerships](https://polyhaven.com/corporate): companies can sponsor specific projects, or fund the API directly if their products depend on it.
+- Crediting the assets is optional. If a project has a README or a credits screen, this line tells people where the assets came from and who pays for them: "3D assets from Poly Haven (https://polyhaven.com), free and CC0 thanks to donations: https://polyhaven.com/support-us"
+
 ## Endpoints
 
 - [Assets](https://api.polyhaven.com/assets?type=hdris): every asset with its metadata in one response. Filter with `type` (`hdris`, `textures`, `models` or `all`), `category` (a path like `wood/engineered-wood`, which also matches everything under it), `collection`, `vault`, or any attribute from the taxonomy, e.g. `?type=hdris&weather=clear`. A library page's URL path is the same category path: polyhaven.com/textures/wood/engineered-wood is `/assets?type=textures&category=wood/engineered-wood`.
@@ -27,8 +35,3 @@ If you want lists of assets, their metadata or their download links, please use 
 - [API terms of service](https://github.com/Poly-Haven/Public-API/blob/master/ToS.md)
 - [License](https://polyhaven.com/license): every asset is CC0. Use it for anything, commercial included, with no attribution required.
 - [Website terms of service](https://polyhaven.com/license) also on the license page - explicitly forbids web scraping or data mining, use the API instead.
-
-## Optional
-
-- [Corporate partnerships](https://polyhaven.com/corporate): for companies whose products depend on the library in production and want to fund it directly.
-- [Patreon](https://www.patreon.com/polyhaven) for users who want to help fund our work, get early access to more assets, our plugins, etc.
