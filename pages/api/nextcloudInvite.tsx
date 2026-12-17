@@ -3,6 +3,7 @@ import crypto from 'crypto'
 import { XMLParser } from 'fast-xml-parser'
 import { isEmail } from 'validator'
 import { apiFetch } from 'utils/apiFetch'
+import patreon_tiers from 'constants/patreon_tiers.json'
 require('dotenv').config()
 
 const Route = async (req, res) => {
@@ -50,7 +51,9 @@ const Route = async (req, res) => {
   }
 
   // Same gate the account page applies, enforced here since the browser can skip it.
-  if (returnData['status'] !== 'active_patron' || !returnData['rewards']?.includes('Offline Access')) {
+  // The API returns tiers only; rewards is computed in /api/patronInfo, so it's never set here.
+  const hasOfflineAccess = returnData['tiers']?.some((t) => patreon_tiers[t]?.rewards.includes('Offline Access'))
+  if (returnData['status'] !== 'active_patron' || !hasOfflineAccess) {
     res.status(403).json({
       error: 403,
       message: 'Your current tier does not include Offline Access.',
