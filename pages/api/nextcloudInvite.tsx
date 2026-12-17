@@ -83,7 +83,8 @@ const Route = async (req, res) => {
     },
     // Encoded, or an & in the email adds parameters (e.g. groups[]=admin) to a call made with admin credentials.
     body: new URLSearchParams([
-      ['userid', data.email],
+      // Nextcloud refuses logins with other characters, such as the + in name+tag@example.com.
+      ['userid', data.email.replace(/[^a-zA-Z0-9 _.@'-]/g, '_')],
       ['email', data.email],
       ['quota', '1B'],
       ['groups[]', 'patrons'],
@@ -94,26 +95,36 @@ const Route = async (req, res) => {
       const parseXML = new XMLParser()
       returnData = parseXML.parse(resdata)
     })
+    .catch(console.error)
 
-  if (!returnData.error) {
-    await apiFetch(`${baseUrl}/patron_info`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        uuid: data.uuid,
-        key: data.key,
-        invite_sent: true,
-      }),
+  // Nextcloud answers 200 even when it refuses. Don't record those as sent, or the patron can't try again.
+  const meta = returnData['ocs']?.meta
+  if (meta?.status !== 'ok') {
+    console.error('Nextcloud invite failed', meta)
+    res.status(400).json({
+      error: '400',
+      message: meta?.message || 'Could not send the invite, please try again later.',
     })
-      .then((res) => res.json())
-      .then((resdata) => {
-        if (res.error) {
-          console.error(resdata)
-        }
-      })
+    return
   }
+
+  await apiFetch(`${baseUrl}/patron_info`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      uuid: data.uuid,
+      key: data.key,
+      invite_sent: true,
+    }),
+  })
+    .then((res) => res.json())
+    .then((resdata) => {
+      if (res.error) {
+        console.error(resdata)
+      }
+    })
 
   res.status(200).json(returnData)
 }
