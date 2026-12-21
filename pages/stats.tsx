@@ -1,9 +1,8 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import Head from 'components/Head/Head'
-import { subMonths, startOfMonth, endOfMonth } from 'date-fns'
 
-import { fixTzOffset, isoDay } from 'utils/dateUtils'
 import { apiFetch } from 'utils/apiFetch'
+import { sumRecentCfDownloads } from 'utils/cfDownloads'
 
 import asset_types from 'constants/asset_types.json'
 
@@ -32,8 +31,6 @@ export async function getStaticProps(context) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'
   let error = null
 
-  const now = new Date()
-  const monthAgo = subMonths(now, 1)
   const msPerDay = 24 * 60 * 60 * 1000
   const today = new Date().toISOString().split('T')[0]
   const aMonthAgo = new Date(Date.now() - 30 * msPerDay).toISOString().split('T')[0]
@@ -51,9 +48,6 @@ export async function getStaticProps(context) {
     `${baseUrl}/stats/downloads?type=TYPE_RES&date_from=${aMonthAgo}&date_to=${today}`,
     `${baseUrl}/stats/downloads?type=TYPE_FORMAT&date_from=${aMonthAgo}&date_to=${today}`,
     `${baseUrl}/stats/taxonomy`,
-    `${baseUrl}/stats/downloads?type=ALL&slug=ALL&date_from=${isoDay(
-      fixTzOffset(startOfMonth(monthAgo))
-    )}&date_to=${isoDay(fixTzOffset(endOfMonth(monthAgo)))}`,
     `${baseUrl}/stats/cfmonth`,
     `${baseUrl}/stats/cfdaily?date_from=${oneYearAgo}&date_to=${today}`,
     `${baseUrl}/stats/searches`,
@@ -82,7 +76,6 @@ export async function getStaticProps(context) {
     resolutionsData,
     formatsData,
     taxonomy,
-    dailyDownloads,
     traffic,
     cfdaily,
     searches,
@@ -182,11 +175,8 @@ export async function getStaticProps(context) {
     formats[type] = toPercentages(type, counts, total, (k) => (k === 'backplate' ? eligibleBackplates[type] : total))
   }
 
-  // Asset downloads
-  let monthlyDownloads = 0
-  for (const day of dailyDownloads) {
-    monthlyDownloads += day.downloads
-  }
+  // Asset downloads (trailing 30 days across all sources, from Cloudflare)
+  const monthlyDownloads = sumRecentCfDownloads(cfdownloads, 30)
 
   // Assets with date_published
   const assetDates = {}

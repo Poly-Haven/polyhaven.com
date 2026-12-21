@@ -3,12 +3,13 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { getImageVersions } from 'utils/imageVersions'
 import Link from 'next/link'
 import CSS from 'csstype'
-import { subMonths, startOfMonth, endOfMonth, differenceInYears, startOfHour } from 'date-fns'
+import { differenceInYears, startOfHour } from 'date-fns'
 
 import { MdCloudDownload, MdCropFree, MdLink, MdInfo } from 'react-icons/md'
 
-import { timeago, fixTzOffset, isoDay } from 'utils/dateUtils'
+import { timeago } from 'utils/dateUtils'
 import { apiFetch } from 'utils/apiFetch'
+import { sumRecentCfDownloads } from 'utils/cfDownloads'
 
 import InfoBlock from 'components/Layout/InfoBlock/InfoBlock'
 import TextPage from 'components/Layout/TextPage/TextPage'
@@ -209,19 +210,14 @@ export async function getStaticProps(context) {
     .then(handleErrors)
     .then((response) => response.json())
 
-  // Asset downloads
+  // Asset downloads (trailing 30 days across all sources, from Cloudflare)
   const now = new Date()
-  const monthAgo = subMonths(now, 1)
-  const dateFrom = isoDay(fixTzOffset(startOfMonth(monthAgo)))
-  const dateTo = isoDay(fixTzOffset(endOfMonth(monthAgo)))
-  const dailyDownloads = await apiFetch(
-    `${baseUrl}/stats/downloads?type=ALL&slug=ALL&date_from=${dateFrom}&date_to=${dateTo}`
-  )
+  const cfdownloads = await apiFetch(`${baseUrl}/stats/cfdownloads`)
     .then(handleErrors)
     .then((response) => response.json())
-  let monthlyDownloads = 0
-  for (const day of dailyDownloads) {
-    monthlyDownloads += day.downloads
+  const monthlyDownloads = sumRecentCfDownloads(cfdownloads, 30)
+  if (monthlyDownloads === null) {
+    throw new Error('Failed to compute trailing 30-day downloads from /stats/cfdownloads')
   }
 
   // Traffic
