@@ -47,7 +47,10 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
   const [software, setSoftware] = useState([])
   const [aiUse, setAiUse] = useState('none')
   const [aiNote, setAiNote] = useState('')
-  const [turnStile, setTurnStile] = useState(false)
+  // The gallery server verifies this token. Each one is single-use, so the widget is remounted (via its key)
+  // after every submission attempt to fetch a new one.
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileKey, setTurnstileKey] = useState(0)
 
   useEffect(() => {
     if (query && query.asset) {
@@ -102,7 +105,7 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
       invalidFields.push(k)
     }
   }
-  if (!turnStile) invalidFields.push('CAPTCHA Verification')
+  if (!turnstileToken) invalidFields.push('CAPTCHA Verification')
 
   // SUBMIT ---------------------------------------------------------------------------------------
   const [busy, setBusyState] = useState(false)
@@ -125,22 +128,28 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
     const body = new FormData()
     body.append('file', image)
     body.append('fields', JSON.stringify(allFields))
-    await fetch(`${galleryApiUrl}/submit`, {
-      method: 'POST',
-      body,
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log('Submitted to Gallery', data)
-        setBusyState(false)
-        setResponseState(data)
-
-        if (data.message === 'Submitted') {
-          resetState()
-          data.message = ''
-          showSuccessPopup(true)
-        }
+    body.append('turnstile_token', turnstileToken)
+    try {
+      await fetch(`${galleryApiUrl}/submit`, {
+        method: 'POST',
+        body,
       })
+        .then((res) => res.json())
+        .then((data) => {
+          console.log('Submitted to Gallery', data)
+          setResponseState(data)
+
+          if (data.message === 'Submitted') {
+            resetState()
+            data.message = ''
+            showSuccessPopup(true)
+          }
+        })
+    } finally {
+      setBusyState(false)
+      setTurnstileToken(null)
+      setTurnstileKey((k) => k + 1)
+    }
   }
 
   // Image Selection
@@ -413,7 +422,7 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
           <div>{Object.keys(response).length ? response['message'] : null}</div>
           <Disabled
             tooltip={busy ? t_c('please-wait') : `${t_c('missing-invalid')}: ${invalidFields.join(', ')}`}
-            disabled={!valid || busy || !turnStile || serverAvailable === 'pending'}
+            disabled={!valid || busy || !turnstileToken || serverAvailable === 'pending'}
           >
             <div className={`${btnStyles.button} ${btnStyles['accent']}`} onClick={submit}>
               <div className={btnStyles.inner}>
@@ -422,15 +431,17 @@ const GallerySubmit = ({ assets, galleryApiUrl }) => {
             </div>
           </Disabled>
           <Turnstile
+            key={turnstileKey}
             sitekey={TURNSTILE_SITEKEY}
-            onVerify={(_) => {
-              setTurnStile(true)
+            onVerify={(token) => {
+              setTurnstileToken(token)
               console.log('Turnstile verified!')
             }}
             onError={(error) => {
               console.log('Turnstile error: ', error)
             }}
             onExpire={() => {
+              setTurnstileToken(null)
               console.log('Turnstile expired!')
             }}
             onTimeout={() => {
