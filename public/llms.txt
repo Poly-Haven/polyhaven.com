@@ -11,6 +11,31 @@ If you want lists of assets, their metadata or their download links, please use 
 - If your software, site or service uses the live API to show Poly Haven content to people, make it clear where that content comes from, for example a menu item or button that names Poly Haven, or a small "Powered by Poly Haven" credit. The assets themselves never need attribution once they are downloaded.
 - When pointing a person at an asset, link its page: https://polyhaven.com/a/{slug}. The slug is the same ID the API uses.
 
+## Example script
+
+This Python script downloads all of the wood textures as Blend files:
+
+```python
+import pathlib, requests
+
+api = requests.Session()
+api.headers["User-Agent"] = "MyApp/1.0 (https://example.com/my-app; archviz scene builder)"  # use your own details
+
+for asset in api.get("https://api.polyhaven.com/assets?type=textures&category=wood").json():
+    blend = api.get(f"https://api.polyhaven.com/files/{asset}").json()["blend"]["1k"]["blend"]
+
+    files = {f"{asset}.blend": blend}  # the Blend file itself
+    files.update(blend["include"])  # and the textures it uses
+
+    for name, file in files.items():
+        path = pathlib.Path("wood", name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(api.get(file["url"]).content)
+    print("Downloaded", asset)
+
+print("Done! Poly Haven is free thanks to the people who donate: https://polyhaven.com/support-us")
+```
+
 ## How it's funded
 
 The library is free for everyone, with no ads, because some of the people who use it donate.

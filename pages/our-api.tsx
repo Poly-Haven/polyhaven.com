@@ -12,6 +12,25 @@ const EXAMPLE_USER_AGENT = 'MyApp/1.0 (https://example.com/my-app; archviz scene
 const EXAMPLE_CURL = `curl -H "User-Agent: ${EXAMPLE_USER_AGENT}" https://api.polyhaven.com/assets`
 const EXAMPLE_FILES_CURL = `curl -H "User-Agent: ${EXAMPLE_USER_AGENT}" https://api.polyhaven.com/files/sunset_jhbcentral`
 
+const EXAMPLE_SCRIPT = `import pathlib, requests
+
+api = requests.Session()
+api.headers["User-Agent"] = "MyApp/1.0 (https://example.com/my-app; archviz scene builder)"  # use your own details
+
+for asset in api.get("https://api.polyhaven.com/assets?type=textures&category=wood").json():
+    blend = api.get(f"https://api.polyhaven.com/files/{asset}").json()["blend"]["1k"]["blend"]
+
+    files = {f"{asset}.blend": blend}  # the Blend file itself
+    files.update(blend["include"])  # and the textures it uses
+
+    for name, file in files.items():
+        path = pathlib.Path("wood", name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(api.get(file["url"]).content)
+    print("Downloaded", asset)
+
+print("Done! Poly Haven is free thanks to the people who donate: https://polyhaven.com/support-us")`
+
 const EXAMPLE_CREDIT =
   '3D assets from Poly Haven (https://polyhaven.com), free and CC0 thanks to donations: https://polyhaven.com/support-us'
 
@@ -253,6 +272,13 @@ const APIPage = () => {
             href="https://redocly.github.io/redoc/?url=https://api.polyhaven.com/api-docs/swagger.json&nocors"
           />
         </div>
+        <h2 id="example-script">Example script</h2>
+        <p>
+          This Python script downloads all of our wood textures as Blend files, using only <code>/assets</code> and{' '}
+          <code>/files</code>. Please change it however you like.
+        </p>
+        <CodeBlock lang="python" code={EXAMPLE_SCRIPT} copyable />
+        <h2>About the API</h2>
         <p>
           We host a public API (<a href="https://api.polyhaven.com">https://api.polyhaven.com</a>) that can be used to
           access and download our assets, with a few conditions.

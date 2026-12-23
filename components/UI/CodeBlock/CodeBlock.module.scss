@@ -31,7 +31,31 @@
   overflow-wrap: normal;
 }
 
-.key {
+.copyable {
+  position: relative;
+}
+
+.copy {
+  @include transition;
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.6rem;
+  font-size: 1.2rem;
+  color: $c-text-light;
+  background: none;
+  border: none;
+  opacity: 0.6;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.key,
+.function {
   color: $c-blue-light;
 }
 
@@ -44,7 +68,8 @@
 }
 
 .boolean,
-.null {
+.null,
+.keyword {
   color: $c-pink-light;
 }
 

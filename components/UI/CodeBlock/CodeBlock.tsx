@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { MdCheck, MdContentCopy } from 'react-icons/md'
+
 import assetTypeNames from 'constants/asset_type_names.json'
 
 import styles from './CodeBlock.module.scss'
@@ -35,6 +38,10 @@ const JSON_TOKEN_REGEX = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\b(null)\b
 
 // Matches (in order): the `curl` command, flags like -H/--header, quoted strings, bare URLs.
 const CURL_TOKEN_REGEX = /(\bcurl\b)|(--?[A-Za-z][\w-]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(https?:\/\/\S+)/g
+
+// Matches (in order): strings (with an optional f/r/b prefix), comments, keywords, names being called, numbers.
+const PYTHON_TOKEN_REGEX =
+  /([frb]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(#.*)|(\b(?:import|from|as|for|in|if|elif|else|while|with|def|return|not|and|or|True|False|None)\b)|(\b[A-Za-z_]\w*(?=\())|(\b\d+(?:\.\d+)?\b)/g
 
 const highlightJson = (code, showTypeComments) => {
   const nodes = []
@@ -120,28 +127,31 @@ const highlightJson = (code, showTypeComments) => {
   return nodes
 }
 
-const highlightCurl = (code) => {
+// Makes links to our own site clickable. Example and API URLs stay as plain text.
+const linkify = (text) =>
+  text.split(/(https:\/\/polyhaven\.com\/[\w/#-]+)/).map((part, i) =>
+    i % 2 ? (
+      <a key={i} href={part}>
+        {part}
+      </a>
+    ) : (
+      part
+    )
+  )
+
+// Wraps each match of `regex` in a span. `classNames` are the classes for its capture groups, in order.
+const highlightTokens = (regex, classNames) => (code) => {
   const nodes = []
   let lastIndex = 0
-  let key = 0
-  let match
-
-  CURL_TOKEN_REGEX.lastIndex = 0
-  while ((match = CURL_TOKEN_REGEX.exec(code))) {
+  for (const match of code.matchAll(regex)) {
     if (match.index > lastIndex) nodes.push(code.slice(lastIndex, match.index))
-    const [full, cmd, flag, , url] = match
-
-    let className = styles.string
-    if (cmd) className = styles.command
-    else if (flag) className = styles.flag
-    else if (url) className = styles.url
-
+    const group = match.slice(1).findIndex((g) => g !== undefined)
     nodes.push(
-      <span key={key++} className={className}>
-        {full}
+      <span key={match.index} className={classNames[group]}>
+        {linkify(match[0])}
       </span>
     )
-    lastIndex = CURL_TOKEN_REGEX.lastIndex
+    lastIndex = match.index + match[0].length
   }
   if (lastIndex < code.length) nodes.push(code.slice(lastIndex))
   return nodes
@@ -149,19 +159,52 @@ const highlightCurl = (code) => {
 
 const HIGHLIGHTERS = {
   json: highlightJson,
-  curl: highlightCurl,
+  curl: highlightTokens(CURL_TOKEN_REGEX, [styles.command, styles.flag, styles.string, styles.url]),
+  python: highlightTokens(PYTHON_TOKEN_REGEX, [
+    styles.string,
+    styles.comment,
+    styles.keyword,
+    styles.function,
+    styles.number,
+  ]),
 }
 
-const CodeBlock = ({ code, lang, scrollable, showTypeComments, className }) => {
+const CopyButton = ({ text }) => {
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {}
+  }
+
+  return (
+    <button type="button" className={styles.copy} onClick={copy} aria-label="Copy" title="Copy">
+      {copied ? <MdCheck /> : <MdContentCopy />}
+    </button>
+  )
+}
+
+const CodeBlock = ({ code, lang, scrollable, showTypeComments, copyable, className }) => {
   // For json, `code` is the raw value to display (object/array/etc), not a pre-stringified string.
   const source = lang === 'json' ? stringifyCompactArrays(code) : code
   const highlight = HIGHLIGHTERS[lang]
   const content = highlight ? highlight(source, showTypeComments) : source
 
-  return (
+  const block = (
     <pre className={`${styles.codeBlock} ${styles[lang] || ''} ${scrollable ? styles.scrollable : ''} ${className}`}>
       <code>{content}</code>
     </pre>
+  )
+  if (!copyable) return block
+
+  return (
+    <div className={styles.copyable}>
+      {block}
+      <CopyButton text={source} />
+    </div>
   )
 }
 
@@ -169,6 +212,7 @@ CodeBlock.defaultProps = {
   lang: 'json',
   scrollable: false,
   showTypeComments: false,
+  copyable: false,
   className: '',
 }
 
