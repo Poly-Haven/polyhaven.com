@@ -2,6 +2,47 @@
 
 See the parent `CLAUDE.md` for how this fits with the other services.
 
+## Deploying
+
+**A push to master is a production deploy to millions of users. Never run `git push` on this repo or on `api` directly.** Use `scripts/deploy.mjs`, which deploys both, in the right order, checks that everything still works, and watches for errors. It never prompts, and its last line is always `RESULT: OK`, `RESULT: NOT DEPLOYED` or `RESULT: PROBLEM`. Run it from this folder.
+
+### Procedure
+
+1. **See what would go out:** `node scripts/deploy.mjs status`. It lists the unpushed commits of both repos and anything blocking a deploy. Other people and agents commit to these same checkouts, so read the list and don't assume it is only your work.
+2. **Check that it builds.** Website: `npm run build` once, with `CLAUDE_VERIFY_BUILD=1` set so it doesn't break a running dev server, and `NEXT_PUBLIC_API_URL` unset. Api: `npm run typecheck`. The api goes live several minutes before the website, so api changes have to keep working with the website that is live now.
+3. **Get Greg's explicit go-ahead for those exact commits.** Being asked to write, fix or commit something is not a go-ahead. List the commits, and ask in the same message whether you may roll back by yourself if it goes wrong.
+4. **Deploy:** `node scripts/deploy.mjs push --api <commit> --web <commit>`, with the approved hashes. Leave out the one that isn't being deployed. It pushes exactly those commits, so newer ones stay behind. **It takes 15 to 30 minutes: run it in the background and don't end your work until you have read the verdict.** Don't push, purge or change Cloudflare settings while it runs.
+5. **Look at the site in a real browser once the website is live.** The script does not run JavaScript, so this is the only check that would catch a page that loads and then crashes. Open the home page, a library page, an asset page including its download menu, and every page the deploy changed, one of them at phone width. Check the console for errors.
+6. **Report honestly:** what is live, the verdict, what you saw in the browser, and anything you skipped. Run `node scripts/deploy.mjs check` once more about half an hour later if you can.
+
+### What the verdicts mean
+
+- **`OK`** (exit code 0): everything is live, purged and passing.
+- **`NOT DEPLOYED`** (1): nothing was pushed and production is untouched. Fix the reason it gives. Only use `--despite-problems` when the deploy is the fix for a site that is already broken, and Greg knows.
+- **`PROBLEM`** (2): production needs attention now. Tell Greg immediately, with the `PROBLEM:` lines. If a build failed, the previous version is still live and there is no hurry. If the api failed, the website was not pushed. If visitors are getting errors, roll back first and look for the cause afterwards.
+- **No verdict** (the script was interrupted): don't run `push` again. The deploy carries on without the script. Follow it with `gh run list -R Poly-Haven/polyhaven.com -w purge-cloudflare.yml`, then run `node scripts/deploy.mjs check --watch`.
+
+### Rolling back
+
+A rollback changes production too, so it needs a go-ahead, unless Greg already gave one for this deploy. Neither kind undoes changes to data.
+
+- **Website, seconds:** the script prints the previous commit and its Vercel deployment before it pushes. Then all three steps:
+  1. `npx vercel@latest rollback <deployment url> --scope polyhaven --yes`
+  2. `gh workflow run purge-cloudflare.yml -R Poly-Haven/polyhaven.com -f sha=<previous commit>`. Without this, Cloudflare keeps serving the broken pages for up to 12 hours.
+  3. `node scripts/deploy.mjs check`
+- **Website, afterwards:** Vercel stops putting new pushes live after a rollback, until a deployment is promoted. To ship the fix, run `push` with `--despite-problems`, and when it reports that `purge-cloudflare.yml` is in progress, run `npx vercel@latest promote <new deployment url> --scope polyhaven --yes`. The workflow waits up to 10 minutes for that.
+- **Api, a few minutes:** `git revert` the commit, then deploy the revert with `push --api <commit> --despite-problems`.
+
+### How it works
+
+- Vercel builds each push to master. When it reports success, `.github/workflows/purge-cloudflare.yml` waits until only the new build has been seen for a full minute, purges `polyhaven.com` and `www` from Cloudflare twice, and checks the site. The api's own workflow purges `api.polyhaven.com` after both nodes are updated.
+- **The wait matters.** Vercel serves the old and new builds mixed for around 10 seconds. Purging during that puts old pages back in Cloudflare for 12 hours, without the scripts and styles they need. This is the likely cause of the errors many users reported when we used to purge right away.
+- **Leave the "polyhaven.com/*" page rule in Cloudflare on "Cache Everything", always.** Older notes describe switching it to "Bypass" during a deploy. That is no longer done, and forgetting to switch it back sends all traffic to Vercel, which is very expensive.
+- Skew Protection is on in Vercel, for 30 days, so tabs that were open during a deploy can still load the files of the build they came from. The 30 days count from when that build was created, so it doesn't help if the previous deploy was longer ago than that.
+- To purge by hand: `gh workflow run purge-cloudflare.yml -R Poly-Haven/polyhaven.com`.
+- Both repos need the secrets `CLOUDFLARE_ZONE` and `CLOUDFLARE_PURGE_TOKEN`. The token is the same one admin uses for its purges, so replacing it means updating admin and both repos. Error rates come from `CLOUDFLARE_ANAL_TOKEN` in admin's `.env.local`, so deploy from a machine that has it.
+- The pages and endpoints that get checked are listed at the top of `scripts/siteChecks.mjs`. Add to them when you add a new kind of page or an endpoint others depend on.
+
 ## i18n / i18nexus
 
 i18nexus is the source of truth; `public/locales/**` is generated. **Never hand-edit a locale file to

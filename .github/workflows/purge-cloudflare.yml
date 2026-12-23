@@ -1,0 +1,38 @@
+name: Purge Cloudflare
+
+# Vercel's GitHub integration posts a deployment status when a production deploy goes live. Purging then, rather than
+# by hand, means the "Cache Everything" page rule never has to be switched off for a deploy.
+on:
+  deployment_status:
+
+  # Purge by hand, for example after a rollback. With a commit, waits until the site is on it first.
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit hash the site should be on. Leave empty to purge straight away.
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # A newer production deploy replaces a purge still in progress. Preview deploys and other states raise the same
+    # event, so they are kept out of the group.
+    concurrency:
+      group: purge-${{ github.event.deployment.environment || 'Production' }}-${{ github.event.deployment_status.state || 'success' }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/purgeAfterDeploy.mjs
+        env:
+          EXPECTED_SHA: ${{ github.event.deployment.sha || inputs.sha }}
+          CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
