@@ -12,7 +12,7 @@ See the parent `CLAUDE.md` for how this fits with the other services.
 2. **Check that it builds.** Website: `npm run build` once, with `CLAUDE_VERIFY_BUILD=1` set so it doesn't break a running dev server, and `NEXT_PUBLIC_API_URL` unset. Api: `npm run typecheck`. The api goes live several minutes before the website, so api changes have to keep working with the website that is live now.
 3. **Get Greg's explicit go-ahead for those exact commits.** Being asked to write, fix or commit something is not a go-ahead. List the commits, and ask in the same message whether you may roll back by yourself if it goes wrong.
 4. **Deploy:** `node scripts/deploy.mjs push --api <commit> --web <commit>`, with the approved hashes. Leave out the one that isn't being deployed. It pushes exactly those commits, so newer ones stay behind. **It takes 15 to 30 minutes: run it in the background and don't end your work until you have read the verdict.** Don't push, purge or change Cloudflare settings while it runs.
-5. **Look at the site in a real browser once the website is live.** The script does not run JavaScript, so this is the only check that would catch a page that loads and then crashes. Open the home page, a library page, an asset page including its download menu, and every page the deploy changed, one of them at phone width. Check the console for errors.
+5. **Look at the site in a real browser once the website is live.** The script does not run JavaScript, so this is the only check that would catch a page that loads and then crashes. Open the home page, a library page, an asset page including its download menu, and every page the deploy changed, one of them at phone width. Check the console for errors. Compare anything odd with "Things that look wrong but aren't" below.
 6. **Report honestly:** what is live, the verdict, what you saw in the browser, and anything you skipped. Run `node scripts/deploy.mjs check` once more about half an hour later if you can.
 
 ### What the verdicts mean
@@ -32,6 +32,18 @@ A rollback changes production too, so it needs a go-ahead, unless Greg already g
   3. `node scripts/deploy.mjs check`
 - **Website, afterwards:** Vercel stops putting new pushes live after a rollback, until a deployment is promoted. To ship the fix, run `push` with `--despite-problems`, and when it reports that `purge-cloudflare.yml` is in progress, run `npx vercel@latest promote <new deployment url> --scope polyhaven --yes`. The workflow waits up to 10 minutes for that.
 - **Api, a few minutes:** `git revert` the commit, then deploy the revert with `push --api <commit> --despite-problems`.
+
+### Things that look wrong but aren't
+
+All of these came up in real deploys. Anything else that looks wrong needs explaining before you call the deploy good.
+
+- **"Failed to register a ServiceWorker" for `download-sw.js`, in the Claude app's built-in browser.** That browser can't register any site's service worker. Check in Chrome or Edge before treating it as a bug, because downloads depend on that file.
+- **A blocked `static.cloudflareinsights.com` script.** That is the browser's own tracking protection or an ad blocker.
+- **An almost empty chart on `/stats`.** It takes several seconds to draw, and longer in a background tab. Wait about 15 seconds before taking a screenshot.
+- **No download menu on an asset page.** Vaulted assets show "Vaulted Asset" instead. Use a free one, such as `/a/ArmChair_01`.
+- **Around 2,000 to 4,000 failed `/_next/data/` requests in the first few minutes.** They come from tabs that still have the previous build open, and Next.js loads the full page instead. The path contains the build's commit: failures for the new commit are a real problem.
+- **Website requests 10 to 15% lower than usual just after a deploy.** Browsers have no old copies of the new build's data files to re-check yet. Page views and downloads should stay level: if those drop, something is wrong.
+- **`npm run build` changes `next-env.d.ts`, and warns about pages with more than 128 kB of data.** Undo the change with `git checkout -- next-env.d.ts`. The warnings are not new.
 
 ### How it works
 
