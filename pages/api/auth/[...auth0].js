@@ -1,4 +1,4 @@
-import { handleAuth, handleCallback } from '@auth0/nextjs-auth0'
+import { getSession, handleAuth, handleCallback, handleLogout } from '@auth0/nextjs-auth0'
 
 import { HINT_COOKIE } from 'utils/authHint'
 
@@ -15,4 +15,18 @@ const afterCallback = (req, res, session) => {
   return session
 }
 
-export default handleAuth({ callback: handleCallback({ afterCallback }) })
+const issuerOf = (idToken) => JSON.parse(Buffer.from(idToken.split('.')[1], 'base64url').toString()).iss
+const noSlash = (url) => url.replace(/\/$/, '')
+
+// Sessions outlive a change of login provider by up to 7 days, and the new provider answers a logout with the
+// old one's ID token with an error page. Those logouts only end the session here.
+const logout = async (req, res) => {
+  const session = await getSession(req, res)
+  if (session?.idToken && noSlash(issuerOf(session.idToken)) !== noSlash(process.env.AUTH0_ISSUER_BASE_URL)) {
+    const writeHead = res.writeHead.bind(res)
+    res.writeHead = (status) => writeHead(status, { Location: '/' })
+  }
+  return handleLogout(req, res)
+}
+
+export default handleAuth({ callback: handleCallback({ afterCallback }), logout })

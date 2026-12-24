@@ -3,14 +3,19 @@ import crypto from 'crypto'
 import { XMLParser } from 'fast-xml-parser'
 import { isEmail } from 'validator'
 import { apiFetch } from 'utils/apiFetch'
+import { getPatreonId, NOT_LINKED } from 'utils/patreonId'
 import patreon_tiers from 'constants/patreon_tiers.json'
 require('dotenv').config()
 
 const Route = async (req, res) => {
   let data = req.body
   const session = await getSession(req, res)
-  const user = session?.user
-  if (data.uuid !== user.sub.split('|').pop()) {
+  const patreonId = getPatreonId(session?.user)
+  if (!patreonId) {
+    res.status(403).json(NOT_LINKED)
+    return
+  }
+  if (data.uuid !== patreonId) {
     res.status(403).json({
       error: '403',
       message: 'UIDs do not match.',

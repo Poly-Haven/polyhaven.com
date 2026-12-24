@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { MdPlayArrow, MdClose } from 'react-icons/md'
 
 import { useUserPatron } from 'contexts/UserPatronContext'
+import { canLinkPatreon, LINK_PATREON_URL, NOT_LINKED } from 'utils/patreonId'
 import { loadPlayerJs } from 'utils/playerjs'
 import { getSavedPosition, savePosition } from 'utils/courseProgressLocal'
 import { getPrefetched, setPrefetched } from 'utils/videoUrlCache'
@@ -243,6 +244,24 @@ const CourseVideo = ({ course, lecture, nextLecture, autoplay, onComplete, onPla
         <Link href={`/account?returnTo=${encodeURIComponent(router.asPath)}`} className={styles.messageLink}>
           Sign in
         </Link>
+      </>
+    )
+  } else if (canLinkPatreon(user)) {
+    message = (
+      <>
+        <p>Please link your Patreon account to watch this video.</p>
+        <a href={LINK_PATREON_URL} className={styles.messageLink}>
+          Link Patreon
+        </a>
+      </>
+    )
+  } else if (!uuid) {
+    message = (
+      <>
+        <p>{NOT_LINKED.message}</p>
+        <a href={PATREON_JOIN_URL} target="_blank" rel="noreferrer" className={styles.messageLink}>
+          Get access for $7/month
+        </a>
       </>
     )
   } else if (loading) {

@@ -2,6 +2,7 @@ import { getSession } from '@auth0/nextjs-auth0'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { apiFetch } from 'utils/apiFetch'
+import { getPatreonId } from 'utils/patreonId'
 
 // Proxy for the unlisted Project Lighthouse Steam key page (pages/lighthouse-key.tsx) to api's
 // /lighthouse_key, signing the Patreon user ID from the session the same way patronInfo does.
@@ -35,7 +36,13 @@ const Route = async (req: NextApiRequest, res: NextApiResponse) => {
     const session = await getSession(req, res)
     const user = session?.user
     if (!user) return res.status(401).json({ state: 'logged_out' })
-    const uuid = user.sub.split('|').pop()
+    const uuid = getPatreonId(user)
+    if (!uuid) {
+      // The page stays hidden from everyone who isn't a patron while claims are closed.
+      const apiRes = await apiFetch(`${baseUrl}/lighthouse_key/open`, { method: 'POST' })
+      const { open } = apiRes.ok ? await apiRes.json() : { open: false }
+      return res.status(open ? 200 : 404).json({ state: open ? 'not_patron' : 'not_found' })
+    }
     const key = crypto.createHmac('sha256', process.env.PATRON_INFO_KEY).update(uuid).digest('hex')
 
     if (action === 'status') return await forward(res, '', { uuid, key })

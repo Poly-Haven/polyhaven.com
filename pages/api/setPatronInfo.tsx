@@ -1,6 +1,7 @@
 import { withApiAuthRequired, getSession } from '@auth0/nextjs-auth0'
 import crypto from 'crypto'
 import { apiFetch } from 'utils/apiFetch'
+import { getPatreonId, NOT_LINKED } from 'utils/patreonId'
 require('dotenv').config()
 
 const USER_EDITABLE_FIELDS = ['anon', 'display_name', 'auto_sponsor', 'notify_email', 'url']
@@ -8,8 +9,12 @@ const USER_EDITABLE_FIELDS = ['anon', 'display_name', 'auto_sponsor', 'notify_em
 const Route = async (req, res) => {
   let data = req.body
   const session = await getSession(req, res)
-  const user = session?.user
-  if (data.uuid !== user.sub.split('|').pop()) {
+  const patreonId = getPatreonId(session?.user)
+  if (!patreonId) {
+    res.status(403).json(NOT_LINKED)
+    return
+  }
+  if (data.uuid !== patreonId) {
     res.status(403).json({
       error: '403',
       message: 'UIDs do not match.',
@@ -19,7 +24,7 @@ const Route = async (req, res) => {
   // This route forwards a browser's body, so only pass on what the account page lets people edit.
   // invite_sent and sponsor_tokens are written by nextcloudInvite and sponsorAsset, which check first.
   data = Object.fromEntries(Object.entries(data).filter(([k]) => USER_EDITABLE_FIELDS.includes(k)))
-  data.uuid = user.sub.split('|').pop()
+  data.uuid = patreonId
   data.key = crypto.createHmac('sha256', process.env.PATRON_INFO_KEY).update(data.uuid).digest('hex')
 
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.polyhaven.com'

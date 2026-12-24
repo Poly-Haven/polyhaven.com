@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { useUser } from '@auth0/nextjs-auth0/client'
 import { getPatronInfo } from 'utils/patronInfo'
+import { getPatreonId, NOT_LINKED } from 'utils/patreonId'
 
 interface PatronInfo {
   error?: string
@@ -25,7 +26,7 @@ const UserPatronContext = createContext<UserPatronContextType | undefined>(undef
 
 export const UserPatronProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, isLoading } = useUser()
-  const [uuid, setUuid] = useState<string | null>(null)
+  const uuid = getPatreonId(user)
   const [patron, setPatron] = useState<PatronInfo>({})
   const [earlyAccess, setEarlyAccess] = useState(false)
 
@@ -43,7 +44,8 @@ export const UserPatronProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       })
     } else {
       if (user) {
-        setUuid(user.sub.split('|').pop())
+        setPatron({ ...NOT_LINKED, login: user.sub })
+        setEarlyAccess(false)
       } else {
         // Check localStorage for persistent early access when no user (valid in last month, but not newer than tomorrow)
         if (typeof window !== 'undefined' && localStorage) {

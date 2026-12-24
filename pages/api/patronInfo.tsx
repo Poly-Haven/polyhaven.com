@@ -4,12 +4,17 @@ require('dotenv').config()
 
 import patreon_tiers from 'constants/patreon_tiers.json'
 import { apiFetch } from 'utils/apiFetch'
+import { getPatreonId, NOT_LINKED } from 'utils/patreonId'
 
 const Route = async (req, res) => {
   let data = req.body
   const session = await getSession(req, res)
-  const user = session?.user
-  if (data.uuid !== user.sub.split('|').pop()) {
+  const patreonId = getPatreonId(session?.user)
+  if (!patreonId) {
+    res.status(403).json(NOT_LINKED)
+    return
+  }
+  if (data.uuid !== patreonId) {
     res.status(403).json({
       error: '403',
       message: 'UIDs do not match.',

@@ -1,6 +1,10 @@
 {
   "account": "Account",
   "hi": "Hi",
+  "link-patreon": {
+    "button": "Link Patreon",
+    "p1": "You're logged in, but no Patreon account is linked to your login yet. If you're a <lnk>patron</lnk> of Poly Haven, link it to get access to your rewards on this site."
+  },
   "login": {
     "li2": "Early access to assets, before they are released publicly.",
     "li3": "Access to our cloud service, to sync all of our assets to your hard drive.",

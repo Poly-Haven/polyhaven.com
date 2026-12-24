@@ -4,6 +4,7 @@ require('dotenv').config()
 
 import patreon_tiers from 'constants/patreon_tiers.json'
 import { apiFetch } from 'utils/apiFetch'
+import { getPatreonId, NOT_LINKED } from 'utils/patreonId'
 
 // The Patreon reward a member must hold to watch course videos. Granted by the $7
 // "Course Access" tier and up - see constants/patreon_tiers.json (and keep the api's
@@ -21,8 +22,12 @@ const ID_PATTERN = /^[a-zA-Z0-9_-]+$/
 const Route = async (req, res) => {
   let data = req.body
   const session = await getSession(req, res)
-  const user = session?.user
-  if (data.uuid !== user.sub.split('|').pop()) {
+  const patreonId = getPatreonId(session?.user)
+  if (!patreonId) {
+    res.status(403).json(NOT_LINKED)
+    return
+  }
+  if (data.uuid !== patreonId) {
     res.status(403).json({ error: '403', message: 'UIDs do not match.' })
     return
   }

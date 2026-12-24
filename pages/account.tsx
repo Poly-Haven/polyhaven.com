@@ -4,6 +4,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { useTranslation, Trans } from 'next-i18next'
 import { useUserPatron } from 'contexts/UserPatronContext'
 import { readReturnTo } from 'utils/returnTo'
+import { canLinkPatreon, LINK_PATREON_URL } from 'utils/patreonId'
 
 import Button from 'components/UI/Button/Button'
 import Loader from 'components/UI/Loader/Loader'
@@ -75,6 +76,23 @@ const Page = () => {
         />
       </TextPage>
     )
+
+  if (canLinkPatreon(user)) {
+    return (
+      <TextPage title={t('account:account')} url="/account" noindex>
+        <h1>{t('account:account')}</h1>
+        <p>
+          <Trans
+            i18nKey="account:link-patreon.p1"
+            t={t}
+            components={{ lnk: <a href="https://www.patreon.com/polyhaven/join?cadence=12" /> }}
+          />
+        </p>
+        <Button text={t('account:link-patreon.button')} href={LINK_PATREON_URL} />
+        <AccountNewsletter user={user} />
+      </TextPage>
+    )
+  }
 
   if (!Object.keys(patron).length) {
     return (
