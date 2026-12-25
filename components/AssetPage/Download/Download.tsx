@@ -183,7 +183,9 @@ const Download = ({ assetID, data, files, setPreview, patron, texelDensity, call
                 <Trans
                   i18nKey="asset:vaulted.patrons-needed"
                   t={t}
-                  values={{ remaining: targetPatrons && currentPatrons ? targetPatrons - currentPatrons : null }}
+                  values={{
+                    remaining: targetPatrons && currentPatrons ? Math.max(0, targetPatrons - currentPatrons) : null,
+                  }}
                 />
               </p>
             </>

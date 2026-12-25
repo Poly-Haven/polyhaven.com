@@ -201,7 +201,7 @@ const Roadmap = ({ mini, vaults, addon }) => {
           ) : (
             numPatrons > 0 && (
               <div className={styles.bottomText}>
-                <h3>{t('common:n-patrons-to-go', { number: numPatronsToGo })}</h3>
+                <h3>{t('common:n-patrons-to-go', { number: Math.max(0, numPatronsToGo) })}</h3>
                 <p>
                   <Trans
                     i18nKey="common:roadmap.join-support"

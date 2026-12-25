@@ -125,7 +125,7 @@ const VaultLanding = ({ vaults }) => {
                     vaultName: nextVault.name,
                     assetsCount: nextVault.assets.length,
                     target: nextVault.target,
-                    remaining: nextVault.target - numPatrons,
+                    remaining: Math.max(0, nextVault.target - numPatrons),
                   }}
                   components={{ vaultLink: <Link href={`/vaults/${nextVault.id}`} /> }}
                 />
