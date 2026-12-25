@@ -62,7 +62,8 @@ const VaultLanding = ({ vaults }) => {
   const nextVault: any = Object.values(locked)[0]
 
   // Between vaults - every announced one has been released and the next isn't ready yet. The
-  // page then leads with what the community unlocked, and drops the copy that sells locked content.
+  // page then leads with what's next and what the community unlocked, and drops the copy that sells
+  // locked content.
   const allUnlocked = !nextVault
 
   // Most recent release first: /vaults is target-ascending, which for released vaults is oldest first.
@@ -73,6 +74,7 @@ const VaultLanding = ({ vaults }) => {
         <h2>🎉 {t(allUnlocked ? 'vaults:all-unlocked' : 'vaults:past-vaults')}</h2>
         <p>{t(allUnlocked ? 'vaults:all-unlocked-intro' : 'vaults:past-vaults-intro')}</p>
       </div>
+      {allUnlocked ? <Roadmap vaults /> : null}
       <div className={styles.vaultsList}>
         {unlockedIds.map((vaultId) => (
           <VaultBanner key={vaultId} vault={unlocked[vaultId]} numPatrons={numPatrons} />
@@ -171,9 +173,12 @@ const VaultLanding = ({ vaults }) => {
         </div>
       </div>
 
-      <Roadmap vaults />
-
-      {allUnlocked ? null : pastVaults}
+      {allUnlocked ? null : (
+        <>
+          <Roadmap vaults />
+          {pastVaults}
+        </>
+      )}
 
       <div className={styles.textSection} style={{ marginBottom: '5em' }}>
         <h1>{t('vaults:faq')}</h1>
