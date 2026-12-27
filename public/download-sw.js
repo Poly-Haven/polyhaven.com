@@ -55,7 +55,11 @@ self.addEventListener('fetch', (event) => {
         for (const file of download) {
           console.log('downloading ' + file.url + '...');
           zip.startFile(file.path);
-          const reader = (await fetch(file.url)).body.getReader();
+          const response = await fetch(file.url);
+          if (!response.ok) {
+              throw new Error(`HTTP ${response.status} while downloading asset file`);
+          }
+          const reader = response.body.getReader();
           while (true) {
             const chunk = await reader.read();
             if (chunk.done) {
