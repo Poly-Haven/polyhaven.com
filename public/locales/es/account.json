@@ -2,6 +2,8 @@
   "account": "Cuenta",
   "hi": "Hola",
   "login": {
+    "failed": "No pudimos iniciar sesión",
+    "failed-p1": "Algo salió mal. Inténtalo de nuevo y, si sigue pasando, espera unos minutos antes de volver a intentarlo.",
     "li2": "Acceso anticipado a los recursos, antes de que se publiquen.",
     "li3": "Acceso a nuestro servicio en la nube para sincronizar todos nuestros recursos en tu disco duro.",
     "li4": "Patrocina un recurso de forma permanente todos los meses, tu nombre y enlace se mostrará junto a los botones de descarga.",

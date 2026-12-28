@@ -2,6 +2,8 @@
   "account": "Compte",
   "hi": "Bonjour",
   "login": {
+    "failed": "Nous n’avons pas pu vous connecter",
+    "failed-p1": "Un problème est survenu. Veuillez réessayer et, si le problème persiste, attendez quelques minutes avant de réessayer.",
     "li2": "Accès anticipé aux ressources, avant qu'elles ne soient rendues publiques.",
     "li3": "Accès à notre service cloud, pour synchroniser toutes nos ressources sur votre disque dur.",
     "li4": "Parrainez une ressource de manière permanente chaque mois, en affichant votre nom et votre lien à côté des boutons de téléchargement.",

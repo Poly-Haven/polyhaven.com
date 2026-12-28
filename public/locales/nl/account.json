@@ -2,6 +2,8 @@
   "account": "Account",
   "hi": "Hallo",
   "login": {
+    "failed": "Inloggen is niet gelukt",
+    "failed-p1": "Er is onderweg iets misgegaan. Probeer het opnieuw. Gebeurt het weer, wacht dan eerst een paar minuten.",
     "li2": "Vroege toegang tot assets, voordat ze openbaar worden vrijgegeven.",
     "li3": "Toegang tot onze cloudservice om al onze assets te synchroniseren met uw harde schijf.",
     "li4": "Sponsor elke maand permanent een asset, met uw naam en link naast de downloadknoppen.",

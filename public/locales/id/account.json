@@ -2,6 +2,8 @@
   "account": "Akun",
   "hi": "Hai",
   "login": {
+    "failed": "Kami tidak dapat memasukkan Anda",
+    "failed-p1": "Terjadi kesalahan. Silakan coba lagi. Jika masih terjadi, tunggu beberapa menit terlebih dahulu.",
     "li2": "Akses awal ke aset, sebelum dirilis ke publik.",
     "li3": "Akses ke layanan cloud kami, untuk menyinkronkan semua aset kami ke hard drive Anda.",
     "li4": "Mensponsori aset secara permanen setiap bulan, menunjukkan nama dan tautan Anda di sebelah tombol unduh.",

@@ -2,6 +2,8 @@
   "account": "Conta",
   "hi": "Oi",
   "login": {
+    "failed": "Não foi possível fazer login",
+    "failed-p1": "Algo deu errado. Tente novamente e, se continuar acontecendo, aguarde alguns minutos.",
     "li2": "Acesso antecipado aos assets, antes de serem divulgados publicamente.",
     "li3": "Acesso ao nosso serviço em nuvem, para sincronizar todos os nossos assets em seu disco rígido.",
     "li4": "Patrocine um asset permanentemente todo mês, mostrando seu nome e link ao lado dos botões de download.",

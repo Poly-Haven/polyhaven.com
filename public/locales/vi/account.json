@@ -2,6 +2,8 @@
   "account": "Tài khoản",
   "hi": "Chào",
   "login": {
+    "failed": "Chúng tôi không thể đăng nhập cho bạn",
+    "failed-p1": "Đã xảy ra lỗi. Vui lòng thử lại; nếu lỗi vẫn tiếp diễn, hãy đợi vài phút rồi thử lại.",
     "li2": "Truy cập sớm vào tài sản, trước khi chúng được phát hành công khai.",
     "li3": "Truy cập vào dịch vụ đám mây của chúng tôi, để đồng bộ tất cả tài sản của chúng tôi với ổ cứng của bạn.",
     "li4": "Tài trợ một tài sản vĩnh viễn mỗi tháng, hiển thị tên và liên kết của bạn bên cạnh các nút tải xuống.",

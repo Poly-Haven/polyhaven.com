@@ -2,6 +2,8 @@
   "account": "Account",
   "hi": "Ciao",
   "login": {
+    "failed": "Non siamo riusciti ad accedere",
+    "failed-p1": "Si è verificato un problema. Riprova e, se continua a succedere, attendi qualche minuto prima di riprovare.",
     "li2": "Accesso anticipato alle risorse, prima che vengano rese pubbliche.",
     "li3": "Accedi al nostro servizio cloud, per sincronizzare tutti i nostri asset sul tuo disco rigido.",
     "li4": "Sponsorizza una risorsa in modo permanente ogni mese, mostrando il tuo nome e il link accanto ai pulsanti per scaricarla.",

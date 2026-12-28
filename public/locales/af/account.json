@@ -2,6 +2,8 @@
   "account": "Rekening",
   "hi": "Haai",
   "login": {
+    "failed": "Ons kon jou nie aanmeld nie",
+    "failed-p1": "Iets het iewers verkeerd geloop. Probeer asseblief weer, en as dit aanhou gebeur, wag eers ’n paar minute.",
     "li2": "Vroeë toegang tot bates, voordat dit in die openbaar vrygestel word.",
     "li3": "Toegang tot ons wolkdiens, om al ons bates met jou hardeskyf te sinkroniseer.",
     "li4": "Borg 'n bate permanent elke maand, met jou naam en skakel langs die aflaai-knoppies.",

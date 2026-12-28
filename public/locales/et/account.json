@@ -2,6 +2,8 @@
   "account": "Konto",
   "hi": "Tere",
   "login": {
+    "failed": "Sisselogimine ebaõnnestus",
+    "failed-p1": "Midagi läks valesti. Palun proovi uuesti. Kui probleem püsib, oota mõni minut ja proovi siis uuesti.",
     "li2": "Varajane juurdepääs varadele, enne kui need avalikustatakse.",
     "li3": "Juurdepääs meie pilveteenusele, et sünkroonida kõik meie varad teie kõvakettale.",
     "li4": "Sponsoreerige püsivalt iga kuu ühte vara, näidates oma nime ja linki allalaadimisnuppude kõrval.",

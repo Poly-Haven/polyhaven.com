@@ -2,6 +2,8 @@
   "account": "fiók",
   "hi": "Szia",
   "login": {
+    "failed": "Nem sikerült bejelentkezned",
+    "failed-p1": "Valami hiba történt. Próbáld újra, és ha továbbra is fennáll, várj néhány percet.",
     "li2": "Korai hozzáférés az eszközökhöz, még mielőtt azok nyilvánosan megjelennének.",
     "li3": "Hozzáférés felhőszolgáltatásunkhoz, hogy szinkronizálhassa az összes eszközünket a merevlemezével.",
     "li4": "Állandóan szponzorálj minden hónapban egy elemet, a letöltés gombok mellett a neved és a hivatkozásod feltüntetésével.",

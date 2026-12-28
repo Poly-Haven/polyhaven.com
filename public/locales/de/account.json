@@ -2,6 +2,8 @@
   "account": "Konto",
   "hi": "Hallo",
   "login": {
+    "failed": "Wir konnten dich nicht anmelden",
+    "failed-p1": "Unterwegs ist etwas schiefgelaufen. Bitte versuche es erneut. Falls das Problem weiterhin auftritt, warte zunächst ein paar Minuten.",
     "li2": "Früher Zugang zu Assets, bevor sie öffentlich freigegeben werden.",
     "li3": "Zugang zu unserem Cloud-Service, um alle unsere Assets mit deiner Festplatte zu synchronisieren.",
     "li4": "Sponsere jeden Monat ein Asset und zeige deinen Namen und Link neben den Download-Schaltflächen.",

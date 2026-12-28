@@ -2,6 +2,8 @@
   "account": "Račun",
   "hi": "Pozdrav",
   "login": {
+    "failed": "Nismo vas uspjeli prijaviti",
+    "failed-p1": "Nešto je pošlo po zlu. Pokušajte ponovno, a ako se problem nastavi, pričekajte nekoliko minuta.",
     "li2": "Rani pristup resursima prije njihove javne objave.",
     "li3": "Pristup našoj usluzi u oblaku za sinkronizaciju svih naših resursa s vašim računalom.",
     "li4": "Svakog mjeseca možete trajno sponzorirati jedan resurs, pri čemu će vaše ime i poveznica biti prikazani pokraj gumba za preuzimanje.",

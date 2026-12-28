@@ -2,6 +2,8 @@
   "account": "Konto",
   "hi": "Cześć",
   "login": {
+    "failed": "Nie udało się zalogować",
+    "failed-p1": "Coś poszło nie tak. Spróbuj ponownie, a jeśli problem będzie się powtarzał, odczekaj kilka minut.",
     "li2": "Wczesny dostęp do zasobów, zanim zostaną one udostępnione publicznie.",
     "li3": "Dostęp do naszej usługi w chmurze, która pozwala zsynchronizować wszystkie nasze zasoby z Twoim dyskiem twardym.",
     "li4": "Sponsoruj wybrany przez Ciebie zasób co miesiąc, pokazując swoje imię i nazwisko oraz link (do portfolio/strony) obok przycisków pobierania.",

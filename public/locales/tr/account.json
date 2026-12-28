@@ -2,6 +2,8 @@
   "account": "Hesap",
   "hi": "Merhaba!",
   "login": {
+    "failed": "Giriş yapamadık",
+    "failed-p1": "Bir şeyler ters gitti. Lütfen tekrar deneyin; sorun devam ederse birkaç dakika bekleyin.",
     "li2": "Kamuya açıklanmadan önce varlıklara erken erişim.",
     "li3": "Tüm varlıklarımızı sabit sürücünüzle senkronize etmek için bulut hizmetimize erişim sağlayın.",
     "li4": "İndirme düğmelerinin yanında adınızı ve bağlantınızı göstererek her ay kalıcı olarak bir varlığa sponsor olun.",
