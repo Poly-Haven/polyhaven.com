@@ -2,11 +2,13 @@ import { useRouter } from 'next/router'
 import { useState, useEffect } from 'react'
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { useTranslation, Trans } from 'next-i18next'
+import { MdWarning } from 'react-icons/md'
 import { useUserPatron } from 'contexts/UserPatronContext'
 import { readReturnTo } from 'utils/returnTo'
 import { canLinkPatreon, LINK_PATREON_URL } from 'utils/patreonId'
 
 import Button from 'components/UI/Button/Button'
+import InfoBox from 'components/UI/InfoBox/InfoBox'
 import Loader from 'components/UI/Loader/Loader'
 import TextPage from 'components/Layout/TextPage/TextPage'
 import Other from 'components/RewardInfo/Other'
@@ -57,6 +59,11 @@ const Page = () => {
     return (
       <TextPage title={t('account:title')} url="/account" noindex>
         <h1>{t('account:title')}</h1>
+        {router.query.login === 'failed' && (
+          <InfoBox type="warning" header={t('account:login.failed')} icon={<MdWarning />}>
+            <p>{t('account:login.failed-p1')}</p>
+          </InfoBox>
+        )}
         <p>
           <Trans
             i18nKey="account:login.p1"

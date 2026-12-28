@@ -29,4 +29,43 @@ const logout = async (req, res) => {
   return handleLogout(req, res)
 }
 
-export default handleAuth({ callback: handleCallback({ afterCallback }), logout })
+const RETRIED_COOKIE = 'ph_auth_retried'
+const one = (value) => (Array.isArray(value) ? value[0] : value)
+
+const issuerAnswers = () =>
+  fetch(`${noSlash(process.env.AUTH0_ISSUER_BASE_URL)}/.well-known/openid-configuration`, {
+    signal: AbortSignal.timeout(4000),
+  }).then(
+    (r) => r.ok,
+    () => false
+  )
+
+const returnToOf = (req) => {
+  if (req.query.returnTo) return one(req.query.returnTo)
+  // The callback carries it in `state`. Unverified, but login only accepts addresses on this site.
+  try {
+    return JSON.parse(Buffer.from(one(req.query.state), 'base64url').toString()).returnTo
+  } catch {
+    return undefined
+  }
+}
+
+// The library would answer with a blank page. An expired or repeated sign-in, or a short outage, is solved by starting
+// over, which goes by itself for anyone still signed in at the login service. Once a minute, so it can't go in circles.
+const onError = async (req, res, error) => {
+  console.error(error)
+  const route = one(req.query.auth0)
+  // The session here has already ended
+  if (route === 'logout') return res.redirect('/')
+  if (route !== 'login' && route !== 'callback') return res.status(error.status || 500).end()
+
+  const returnTo = returnToOf(req)
+  const query = returnTo ? `returnTo=${encodeURIComponent(returnTo)}` : ''
+  if (route === 'callback' && !req.cookies[RETRIED_COOKIE] && (await issuerAnswers())) {
+    res.setHeader('Set-Cookie', `${RETRIED_COOKIE}=1; Path=/api/auth; Max-Age=60; HttpOnly; SameSite=Lax; Secure`)
+    return res.redirect(`/api/auth/login${query && `?${query}`}`)
+  }
+  res.redirect(`/account?login=failed${query && `&${query}`}`)
+}
+
+export default handleAuth({ callback: handleCallback({ afterCallback }), logout, onError })

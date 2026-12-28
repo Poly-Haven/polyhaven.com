@@ -6,6 +6,8 @@
     "p1": "You're logged in, but no Patreon account is linked to your login yet. If you're a <lnk>patron</lnk> of Poly Haven, link it to get access to your rewards on this site."
   },
   "login": {
+    "failed": "We couldn't log you in",
+    "failed-p1": "Something went wrong along the way. Please try again, and if it keeps happening, wait a few minutes first.",
     "li2": "Early access to assets, before they are released publicly.",
     "li3": "Access to our cloud service, to sync all of our assets to your hard drive.",
     "li4": "Sponsor an asset permanently every month, showing your name and link next to the download buttons.",
