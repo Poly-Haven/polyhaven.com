@@ -56,10 +56,14 @@ const LastThreeMonths = ({ data }: { data: DataSet }) => {
   for (const [type, stats] of Object.entries(data)) {
     for (const day of stats) {
       const v = day.unique
-      days[day.day] = days[day.day] || { hdris: 0, textures: 0, models: 0, total: 0 }
+      days[day.day] = days[day.day] || { total: 0 }
       days[day.day][type] = v
       days[day.day].total += v
     }
+  }
+  // Each type is fetched and cached separately, so the newest day can be missing from some of them.
+  for (const [day, stats] of Object.entries(days)) {
+    if (!areas.every((type) => type in stats)) delete days[day]
   }
   let rollingAverage = Array(7).fill(0) // 7 day rolling average
   const average = (array) => Math.round(array.reduce((a, b) => a + b) / array.length)
