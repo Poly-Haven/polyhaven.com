@@ -3,6 +3,7 @@ import Head from 'components/Head/Head'
 
 import { apiFetch } from 'utils/apiFetch'
 import { sumRecentCfDownloads } from 'utils/cfDownloads'
+import { buildDownloadHistory, downloadHistoryStart } from 'utils/downloadHistory'
 
 import asset_types from 'constants/asset_types.json'
 
@@ -34,16 +35,11 @@ export async function getStaticProps(context) {
   const msPerDay = 24 * 60 * 60 * 1000
   const today = new Date().toISOString().split('T')[0]
   const aMonthAgo = new Date(Date.now() - 30 * msPerDay).toISOString().split('T')[0]
-  const threeMonthsAgo = new Date(Date.now() - (91 + 6) * msPerDay).toISOString().split('T')[0]
   const theStart = '2021-06-01' // Start of polyhaven.com
   const oneYearAgo = new Date(Date.now() - 365 * msPerDay).toISOString().split('T')[0]
 
-  const threeMonthsAgoBaseUrl = `${baseUrl}/stats/downloads?type=TYPE&date_from=${threeMonthsAgo}&date_to=${today}`
   const fetchUrls = [
-    `${threeMonthsAgoBaseUrl}&slug=T0`,
-    `${threeMonthsAgoBaseUrl}&slug=T1`,
-    `${threeMonthsAgoBaseUrl}&slug=T2`,
-    `${baseUrl}/stats/relativetype?date_from=${aMonthAgo}&date_to=${today}`,
+    `${baseUrl}/stats/downloads?type=TYPE&date_from=${downloadHistoryStart}&date_to=${today}`,
     `${baseUrl}/assets?future=true`,
     `${baseUrl}/stats/downloads?type=TYPE_RES&date_from=${aMonthAgo}&date_to=${today}`,
     `${baseUrl}/stats/downloads?type=TYPE_FORMAT&date_from=${aMonthAgo}&date_to=${today}`,
@@ -68,10 +64,7 @@ export async function getStaticProps(context) {
   }
 
   const [
-    threeMonthsHDRI,
-    threeMonthsTex,
-    threeMonthsMod,
-    relativeType,
+    typeDownloads,
     assets,
     resolutionsData,
     formatsData,
@@ -108,18 +101,18 @@ export async function getStaticProps(context) {
   // Resolution and format graphs: each bar is how often an option is picked when the asset offers it.
   // A share of every download of the type made options few assets have (16k textures, backplates) look
   // unpopular. The denominators come from `eligible_res` / `eligible_backplates` on each day's
-  // TYPE doc (see admin utils/downloadEligibility.ts), which the three-month fetch already carries.
+  // TYPE doc (see admin utils/downloadEligibility.ts), which the download history fetch already carries.
   // Only days that have them are counted, so a type with none falls back to the plain share.
   const typeNames = ['hdris', 'textures', 'models']
   const eligibleDays = {}
   const eligibleRes = {}
   const eligibleBackplates = {}
-  for (const [type, docs] of Object.entries({ hdris: threeMonthsHDRI, textures: threeMonthsTex, models: threeMonthsMod })) {
+  for (const type of typeNames) {
     eligibleDays[type] = new Set()
     eligibleRes[type] = {}
     eligibleBackplates[type] = 0
-    for (const doc of docs || []) {
-      if (doc.day < aMonthAgo || !doc.eligible_res) continue
+    for (const doc of typeDownloads || []) {
+      if (typeNames[doc.slug.substring(1)] !== type || doc.day < aMonthAgo || !doc.eligible_res) continue
       eligibleDays[type].add(doc.day)
       for (const [r, n] of Object.entries(doc.eligible_res)) eligibleRes[type][r] = (eligibleRes[type][r] || 0) + n
       eligibleBackplates[type] += doc.eligible_backplates || 0
@@ -197,14 +190,7 @@ export async function getStaticProps(context) {
       // on the chart match the names in the library's own filter sidebar.
       ...(await serverSideTranslations(context.locale, ['common', 'library'])),
       datasets: {
-        // The eligibility fields were only needed above; dropped so they don't ride along in __NEXT_DATA__.
-        threeMonths: Object.fromEntries(
-          Object.entries({ hdris: threeMonthsHDRI, textures: threeMonthsTex, models: threeMonthsMod }).map(([t, docs]) => [
-            t,
-            docs && docs.map(({ eligible_res, eligible_backplates, ...doc }) => doc),
-          ])
-        ),
-        relativeType,
+        downloadHistory: buildDownloadHistory(typeDownloads, assets),
         taxonomy,
         monthlyAssets,
         resolutions,

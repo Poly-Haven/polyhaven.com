@@ -1,20 +1,15 @@
-import { useState } from 'react'
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { useMemo, useState } from 'react'
+import { AreaChart, Area, Brush, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { MdHelp, MdStackedLineChart, MdShowChart } from 'react-icons/md'
 
 import Switch from 'components/UI/Switch/Switch'
+import { addWeeklyAverages, DownloadHistory, relativeDemand } from 'utils/downloadHistory'
+
+import useBrushRange from './useBrushRange'
 
 import styles from './Stats.module.scss'
 
-interface DataSet {
-  string: {
-    hdris: number
-    textures: number
-    models: number
-  }
-}
-
-const RelativeType = ({ data }: { data: DataSet }) => {
+const RelativeType = ({ data }: { data: DownloadHistory }) => {
   const [stack, setStack] = useState(true)
 
   const colors = {
@@ -24,15 +19,9 @@ const RelativeType = ({ data }: { data: DataSet }) => {
   }
 
   const areas = Object.keys(colors)
-  let days = []
-  let graphData = []
-  for (const [day, stats] of Object.entries(data)) {
-    days.push(day)
-    graphData.push({
-      day: day,
-      ...stats,
-    })
-  }
+  // Memoized because recharts resets the brush whenever it is given a new array.
+  const graphData = useMemo(() => addWeeklyAverages(relativeDemand(data), areas), [data])
+  const { smooth, brushProps } = useBrushRange(graphData.length, 365)
 
   return (
     <div className={styles.graphSection}>
@@ -40,7 +29,7 @@ const RelativeType = ({ data }: { data: DataSet }) => {
         <p>
           Relative demand{' '}
           <MdHelp data-tip="Demand is calculated as the number of downloads per asset of that type available. I.e. If there are 10000 downloads for HDRIs in a day, and 500 HDRIs available on that day, the demand is 10000/500 = 20.<br />If there are 2000 model downloads and 100 models available, the demand would also be 20. This provides a more useful indication of what people come to Poly Haven for.<br />This graph is also relative, normalizing the demand of all asset types to 100%. Essentially it compares what asset types are most desired, taking into account the number of that type available, and ignoring ubiquitous daily fluctuations." />{' '}
-          per type:
+          per type{smooth && ' (7-day average)'}:
         </p>
         <Switch
           on={stack}
@@ -57,6 +46,7 @@ const RelativeType = ({ data }: { data: DataSet }) => {
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255, 0.2)" />
             <XAxis dataKey="day" />
             <YAxis domain={[0, 100]} hide />
+            <Brush dataKey="day" height={30} stroke="#666666" fill="#2d2d2d" {...brushProps} />
 
             <Tooltip
               label="day"
@@ -81,7 +71,8 @@ const RelativeType = ({ data }: { data: DataSet }) => {
               <Area
                 key={a}
                 type="monotone"
-                dataKey={a}
+                dataKey={smooth ? `avg:${a}` : a}
+                name={a}
                 stackId={stack ? '1' : a}
                 stroke={colors[a]}
                 strokeWidth={stack ? 0.5 : 3}

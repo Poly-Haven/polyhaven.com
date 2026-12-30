@@ -1,6 +1,6 @@
 import ErrorBoundary from 'utils/ErrorBoundary'
 
-import LastThreeMonths from './LastThreeMonths'
+import UniqueDownloads from './UniqueDownloads'
 import CategoryPopularity from './CategoryPopularity'
 import AttributePopularity from './AttributePopularity'
 import SoftwarePopularity from './SoftwarePopularity'
@@ -37,7 +37,7 @@ const Stats = ({ datasets }) => {
       <div className={styles.row}>
         <ErrorBoundary>
           <div className={styles.half}>
-            <LastThreeMonths data={datasets.threeMonths} />
+            <UniqueDownloads data={datasets.downloadHistory} />
           </div>
         </ErrorBoundary>
         <div className={styles.half}>
@@ -97,7 +97,7 @@ const Stats = ({ datasets }) => {
         ))}
         <ErrorBoundary>
           <div className={styles.half}>
-            <RelativeType data={datasets.relativeType} />
+            <RelativeType data={datasets.downloadHistory} />
           </div>
         </ErrorBoundary>
         <ErrorBoundary>
