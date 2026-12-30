@@ -90,31 +90,30 @@ const PrivacyPage = () => {
           want it removed too.
         </p>
 
-        <h2>Google Account Login on the Community Site (Firebase Authentication)</h2>
+        <h2 id="community">Community Site</h2>
         <p>
-          On <a href="https://community.polyhaven.com">community.polyhaven.com</a>, we allow users to create an account
-          and log in using their Google account through Firebase Authentication. When you choose to sign in with Google,
-          we receive limited profile information provided by Google.
+          You sign in to <a href="https://community.polyhaven.com">community.polyhaven.com</a> with your Poly Haven
+          account. We pass on your name, email address, and the Discord and Patreon accounts you've linked, so that you
+          find the profile and assets you already have there.
         </p>
         <p>
-          <strong>Data accessed:</strong> This includes your email address, display name, profile photo (if available),
-          and a unique Google account identifier.
+          <strong>What we store:</strong> The above, your community profile, the assets you submit, the agreements you
+          accept, your votes, and the prizes or keys you choose or claim. We also record the IP address and browser used
+          when you log in, accept an agreement or change something.
         </p>
         <p>
-          <strong>How we use this data:</strong> This information is used solely to authenticate you, create and manage
-          your user account, and associate uploaded or shared files with your account.
+          <strong>What others can see:</strong> Your display name, profile picture and links are shown with the assets
+          you publish.
         </p>
         <p>
-          <strong>Storage and retention:</strong> This data is stored securely within our Firebase project and is
-          retained only for as long as your account remains active.
+          <strong>Where it's stored:</strong> In Google's Firebase, which also keeps you logged in, and on our own
+          server for the files you upload. If you used the community site before December 30th, 2026, Firebase also has
+          the login you used then.
         </p>
         <p>
-          <strong>Data sharing:</strong> We do not sell, rent, or share Google user data with third parties, except
-          where necessary to operate the service (for example, Firebase authentication and hosting infrastructure).
-        </p>
-        <p>
-          <strong>Data deletion:</strong> You may request deletion of your account and associated data at any time. Once
-          deleted, all Google account data associated with your account is permanently removed from our systems.
+          <strong>Deleting it:</strong> When you delete your Poly Haven account, your community account is locked and we
+          remove your personal data from it by hand. Assets we've already published stay online with your credit, and we
+          keep the agreements you accepted for them.
         </p>
 
         <h2 id="newsletter">Newsletter</h2>
