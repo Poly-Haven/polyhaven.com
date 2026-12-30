@@ -56,6 +56,7 @@ const AssetsPerMonth = ({ data }: { data: DataSet }) => {
     '2026-01': `Studio HDRI vault released.`,
     '2026-06': `Project Lighthouse community assets published.`,
     '2026-08': `Wood texture vault released.`,
+    '2026-12': `Beach vault released.`,
   }
 
   return (
