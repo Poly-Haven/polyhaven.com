@@ -2,11 +2,14 @@ import styles from './Avatar.module.scss'
 import { placeholderAvatar } from 'utils/placeholderAvatar'
 import { useSiteImg } from 'contexts/ImageVersionsContext'
 
-const Avatar = ({ id, size, alt = id }: { id: string; size: number; alt?: string }) => {
+// `avatar` is the field of an author in the api: the address of their picture, or an empty string if they have none.
+// Without it we use the copy by name.
+const Avatar = ({ id, size, avatar, alt = id }: { id: string; size: number; avatar?: string; alt?: string }) => {
   const siteImg = useSiteImg()
+  const own = avatar ? `${avatar}?width=${size}&quality=95&format=jpeg` : placeholderAvatar(id, size)
   return (
     <img
-      src={siteImg(`people/${id}.jpg`, { width: size, quality: 95 })}
+      src={avatar === undefined ? siteImg(`people/${id}.jpg`, { width: size, quality: 95 }) : own}
       width={size}
       height={size}
       alt={alt}

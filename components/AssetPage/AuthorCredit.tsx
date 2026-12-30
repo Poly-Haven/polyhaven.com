@@ -63,7 +63,12 @@ const AuthorCredit = ({ id, size, credit }) => {
   return (
     <div className={styles.author}>
       <Link href={assetLink} prefetch={false} className={styles.avatar}>
-        <Avatar id={id} size={50} />
+        {/* Not before the api has answered: the copy by name that this page was built with can be an old one. */}
+        {data || error ? (
+          <Avatar id={id} size={50} avatar={data?.avatar} />
+        ) : (
+          <div style={{ width: 50, height: 50 }} />
+        )}
         {data && data.regular_donor ? (
           <div className={styles.regularDonor} data-tip="Regular asset donor">
             <Heart color="#F96854" />

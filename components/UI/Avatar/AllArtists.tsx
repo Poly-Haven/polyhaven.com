@@ -31,7 +31,7 @@ const AllArtists = ({ data }) => {
           data-for="allAssets"
           className={styles.avatar}
         >
-          <Avatar id={author} size={50} />
+          <Avatar id={author} size={50} avatar={data[author].avatar} />
           {data[author].regular_donor ? (
             <div className={styles.regularDonor} data-tip="Regular asset donor" data-for="allAssets">
               <Heart color="#F96854" />
