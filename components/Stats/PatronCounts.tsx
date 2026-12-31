@@ -1,7 +1,9 @@
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import {
-  LineChart,
+  ComposedChart,
   Line,
+  Bar,
+  Rectangle,
   Brush,
   ReferenceLine,
   Label,
@@ -12,10 +14,12 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-import { MdShowChart } from 'react-icons/md'
+import { MdBarChart, MdShowChart } from 'react-icons/md'
 import { TbChartLine } from 'react-icons/tb'
 
-import Switch from 'components/UI/Switch/Switch'
+import MultiSwitch from 'components/UI/MultiSwitch/MultiSwitch'
+
+import useBrushRange from './useBrushRange'
 
 import styles from './Stats.module.scss'
 
@@ -25,8 +29,32 @@ interface PatronData {
   }
 }
 
+type Mode = 'auto' | 'zero' | 'change'
+
+const gainColor = 'rgb(161, 208, 77)'
+const lossColor = 'rgb(249, 104, 84)'
+
+const formatDate = (date: string) =>
+  new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+
+const DayBar = (props) => <Rectangle {...props} fill={props.value < 0 ? lossColor : gainColor} />
+
+/** Draws one bar across all the days of a week. Every day has the week's total, so only the first one in view draws it. */
+const WeekBar = (props) => {
+  const { x, width, index, dayOfWeek, week } = props
+  if (dayOfWeek !== 0 && index !== 0) return null
+  const dayWidth = width / 0.9 // recharts cuts a bar that's too wide for its day down to 90% of it.
+  const weekWidth = dayWidth * week.days
+  return <DayBar {...props} x={x - dayWidth * dayOfWeek + weekWidth * 0.1} width={weekWidth * 0.8} />
+}
+
 const PatronCounts = ({ data }: { data: PatronData }) => {
-  const [startFromZero, setStartFromZero] = useState(false)
+  const [mode, setMode] = useState<Mode>('auto')
 
   const { graphData, ticks } = useMemo(() => {
     let rawData = []
@@ -72,6 +100,29 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
       }
     }
 
+    // Work out the change per day, before the gaps are filled in. The count was only saved once a week until
+    // May 2025, so the change across a gap is shared equally between its days.
+    let lastKnown = 0
+    for (let i = 1; i < graphData.length; i++) {
+      if (graphData[i].patrons === null) continue
+      const days = i - lastKnown
+      const change = (graphData[i].patrons - graphData[lastKnown].patrons) / days
+      for (let j = lastKnown + 1; j <= i; j++) {
+        graphData[j].change = change
+        graphData[j].changeIsAverage = days > 1
+      }
+      lastKnown = i
+    }
+
+    // Add up the change per week, counting back from the latest day so that the last week is always a full one.
+    for (let end = graphData.length - 1; end >= 0; end -= 7) {
+      const start = Math.max(0, end - 6)
+      const days = graphData.slice(start, end + 1)
+      const week = { start: days[0].date, end: days[days.length - 1].date, days: days.length }
+      const weekChange = days.reduce((sum, d) => sum + (d.change || 0), 0)
+      days.forEach((d, dayOfWeek) => Object.assign(d, { week, weekChange, dayOfWeek }))
+    }
+
     // Replace null values with interpolated values
     for (let i = 0; i < graphData.length; i++) {
       if (graphData[i].patrons === null) {
@@ -111,21 +162,8 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
     return { graphData, ticks }
   }, [data])
 
-  const defaultStartIndex = Math.max(0, graphData.length - 365)
-  const brushRangeRef = useRef({ startIndex: defaultStartIndex, endIndex: graphData.length - 1 })
-  const [brushRange, setBrushRange] = useState({ startIndex: defaultStartIndex, endIndex: graphData.length - 1 })
-
-  useEffect(() => {
-    const handlePointerUp = () => {
-      setBrushRange({ ...brushRangeRef.current })
-    }
-    window.addEventListener('mouseup', handlePointerUp)
-    window.addEventListener('touchend', handlePointerUp)
-    return () => {
-      window.removeEventListener('mouseup', handlePointerUp)
-      window.removeEventListener('touchend', handlePointerUp)
-    }
-  }, [])
+  const { startIndex, endIndex, brushProps } = useBrushRange(graphData.length, 365)
+  const weekly = mode === 'change' && endIndex - startIndex + 1 > 396 // 13 months
 
   const notes = {
     '2017-10-03': 'HDRI Haven Launch',
@@ -141,7 +179,7 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
     .map(([date, label], i) => ({ date, label, num: i + 1 }))
     .filter(({ date }) => {
       const idx = graphData.findIndex((d) => d.date === date)
-      return idx !== -1 && idx >= brushRange.startIndex && idx <= brushRange.endIndex
+      return idx !== -1 && idx >= startIndex && idx <= endIndex
     })
 
   return (
@@ -149,42 +187,39 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
       <div className={styles.graphHeader}>
         <div className={styles.largeSpacer} />
         <p>
-          <a href="https://www.patreon.com/polyhaven/join?cadence=12">Patreon</a> supporters over time:
+          <a href="https://www.patreon.com/polyhaven/join?cadence=12">Patreon</a> supporters{' '}
+          {mode === 'change' ? `gained or lost per ${weekly ? 'week' : 'day'}` : 'over time'}:
         </p>
         <div className={styles.largeSpacer} />
-        <Switch
-          on={startFromZero}
-          onClick={(_) => {
-            setStartFromZero(!startFromZero)
-          }}
-          labelOff={<MdShowChart />}
-          labelOn={<TbChartLine />}
-          title="Auto-scale Y-axis, or start from zero"
+        <MultiSwitch<Mode>
+          options={[
+            { value: 'auto', label: <MdShowChart />, name: 'Auto-scale Y-axis' },
+            { value: 'zero', label: <TbChartLine />, name: 'Start Y-axis from zero' },
+            { value: 'change', label: <MdBarChart />, name: 'Change over time' },
+          ]}
+          value={mode}
+          onChange={setMode}
         />
       </div>
       <div className={styles.bigGraph}>
         <ResponsiveContainer>
-          <LineChart data={graphData}>
+          <ComposedChart data={graphData}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255, 0.2)" />
             <XAxis
               dataKey="date"
               ticks={ticks}
+              allowDataOverflow={weekly} // Cuts off weeks that are only partly in view.
               tickFormatter={(value) => {
                 const date = new Date(value + 'T00:00:00Z')
                 return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
               }}
             />
-            <YAxis domain={[startFromZero ? 0 : 'dataMin - 1', 'dataMax + 15']} allowDataOverflow />
-            <Brush
-              dataKey="date"
-              height={30}
-              stroke="#666666"
-              fill="#2d2d2d"
-              startIndex={defaultStartIndex}
-              onChange={({ startIndex, endIndex }) => {
-                brushRangeRef.current = { startIndex, endIndex }
-              }}
-            />
+            {mode === 'change' ? (
+              <YAxis />
+            ) : (
+              <YAxis domain={[mode === 'zero' ? 0 : 'dataMin - 1', 'dataMax + 15']} allowDataOverflow />
+            )}
+            <Brush dataKey="date" height={30} stroke="#666666" fill="#2d2d2d" {...brushProps} />
 
             <Tooltip
               contentStyle={{
@@ -200,27 +235,41 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
                 textAlign: 'center',
                 marginTop: '-0.5em',
               }}
-              formatter={(value, name) => [value, 'Patrons']}
-              labelFormatter={(label) => {
-                const date = new Date(label + 'T00:00:00Z')
-                return date.toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  timeZone: 'UTC',
-                })
+              formatter={(value, name, item) => {
+                if (name === 'patrons') return [value, 'Patrons']
+                const change = weekly ? Math.round(Number(value)) : Math.round(Number(value) * 10) / 10
+                return [
+                  `${change > 0 ? '+' : ''}${change}`,
+                  !weekly && item.payload.changeIsAverage ? 'Average change per day' : 'Change',
+                ]
+              }}
+              labelFormatter={(label, payload) => {
+                const week = weekly && payload[0]?.payload.week
+                return week ? `${formatDate(week.start)} to ${formatDate(week.end)}` : formatDate(label)
               }}
             />
 
-            <Line
-              type="monotone"
-              dataKey="patrons"
-              stroke="rgb(249, 104, 84)"
-              strokeWidth={3}
-              animationDuration={500}
-              dot={false}
-              connectNulls={true}
-            />
+            {mode === 'change' ? (
+              <Bar
+                key={weekly ? 'week' : 'day'}
+                dataKey={weekly ? 'weekChange' : 'change'}
+                shape={weekly ? WeekBar : DayBar}
+                barSize={weekly ? 1000 : undefined} // Fills the whole day, see WeekBar.
+                fill="rgb(215, 215, 215)" // Only for the tooltip's text, the bars pick their own colour.
+                animationDuration={500}
+              />
+            ) : (
+              <Line
+                type="monotone"
+                dataKey="patrons"
+                stroke="rgb(249, 104, 84)"
+                strokeWidth={3}
+                animationDuration={500}
+                dot={false}
+                connectNulls={true}
+              />
+            )}
+            {mode === 'change' && <ReferenceLine y={0} stroke="#666666" />}
             {visibleNoteEntries.map(({ date, num }) => (
               <ReferenceLine
                 key={date}
@@ -229,7 +278,7 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
                 label={<Label value={num} position="insideTopLeft" fill="rgba(255, 70, 70, 0.75)" />}
               />
             ))}
-          </LineChart>
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
       {visibleNoteEntries.length > 0 ? (
