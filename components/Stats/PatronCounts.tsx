@@ -100,8 +100,8 @@ const PatronCounts = ({ data }: { data: PatronData }) => {
       }
     }
 
-    // Work out the change per day, before the gaps are filled in. The count was only saved once a week until
-    // May 2025, so the change across a gap is shared equally between its days.
+    // Work out the change per day, before the gaps are filled in. The change across a gap is shared equally
+    // between its days.
     let lastKnown = 0
     for (let i = 1; i < graphData.length; i++) {
       if (graphData[i].patrons === null) continue
