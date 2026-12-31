@@ -5,6 +5,7 @@ import Page from 'components/Layout/Page/Page'
 import Home from 'components/Home/Home'
 import { SITE_JSON_LD } from 'utils/siteSeo'
 import { cdnUrl } from 'utils/cdn'
+import { getAuthorNames } from 'utils/authorNames'
 import { getImageVersions } from 'utils/imageVersions'
 
 export default function HomePage({ imageVersions }) {
@@ -36,6 +37,7 @@ export async function getStaticProps({ locale }) {
       // and on revalidation only, and the Nav's per-pageview API calls are already the expensive
       // part of a page load.
       imageVersions: await getImageVersions(['site_images/home', 'site_images/logo', 'people', 'corporate_sponsors', 'vaults']),
+      authorNames: await getAuthorNames(),
     },
   }
 }

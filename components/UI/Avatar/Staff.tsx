@@ -2,13 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 import CountryFlag from 'components/UI/Icons/CountryFlag'
+import { useAuthorName } from 'contexts/AuthorNamesContext'
 import { useSiteImg } from 'contexts/ImageVersionsContext'
 import { placeholderAvatar } from 'utils/placeholderAvatar'
 
 import styles from './Avatar.module.scss'
 
-const Staff = ({ id, name, role, country, link = null, mode }) => {
+const Staff = ({ id: writtenId, name: writtenName, role, country, link = null, mode }) => {
   const siteImg = useSiteImg()
+  const authorName = useAuthorName()
+  const id = authorName(writtenId)
+  const name = authorName(writtenName)
   const size = 150
   const img = useRef<HTMLImageElement>(null)
   const [missing, setMissing] = useState(false)

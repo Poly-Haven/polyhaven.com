@@ -10,6 +10,7 @@ import authFetcher from 'utils/authHint'
 import Layout from 'components/Layout/Layout'
 import { UserPatronProvider } from 'contexts/UserPatronContext'
 import { ImageVersionsProvider } from 'contexts/ImageVersionsContext'
+import { AuthorNamesProvider } from 'contexts/AuthorNamesContext'
 
 import 'styles/globals.scss'
 
@@ -61,7 +62,9 @@ We have a public API intended to help you integrate our assets into your softwar
               <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             </Head>
             <Layout>
-              <Component {...pageProps} />
+              <AuthorNamesProvider names={pageProps.authorNames}>
+                <Component {...pageProps} />
+              </AuthorNamesProvider>
             </Layout>
 
             <div lang="en" dir="ltr">

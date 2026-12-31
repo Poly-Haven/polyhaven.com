@@ -5,6 +5,7 @@ import useDivSize from 'hooks/useDivSize'
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
 
 import { shuffleArray } from 'utils/arrayUtils'
+import { useAuthorName } from 'contexts/AuthorNamesContext'
 import { useSiteImg } from 'contexts/ImageVersionsContext'
 import styles from './Slider.module.scss'
 
@@ -97,6 +98,7 @@ const SliderLogoDynamic = dynamic(
 
 const Slider = () => {
   const siteImg = useSiteImg()
+  const authorName = useAuthorName()
   const { t } = useTranslation('common')
   const [imageIndex, setImageIndex] = useState(null)
   const [transitionBusy, setTransitionBusy] = useState(false)
@@ -220,10 +222,10 @@ const Slider = () => {
         by{' '}
         {render.link ? (
           <a href={render.link} rel="noopener" target="_blank">
-            {render.credit}
+            {authorName(render.credit)}
           </a>
         ) : (
-          render.credit
+          authorName(render.credit)
         )}
       </div>
       {egg ? (

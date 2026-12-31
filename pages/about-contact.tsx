@@ -1,4 +1,5 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import { getAuthorNames } from 'utils/authorNames'
 import { getImageVersions } from 'utils/imageVersions'
 import { useTranslation } from 'next-i18next'
 
@@ -22,6 +23,7 @@ export async function getStaticProps({ locale }) {
       // Non-asset image versions for _app's ImageVersionsProvider. Fetched here rather than per
       // pageview: getStaticProps runs at build time and on revalidation only.
       imageVersions: await getImageVersions(['people']),
+      authorNames: await getAuthorNames(),
     },
   }
 }
