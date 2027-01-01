@@ -187,7 +187,9 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
     }
   }, [shouldLoadUserRenders])
 
-  const clickSimilar = () => {
+  const clickSimilar = (e) => {
+    // Opening it in a new tab or window leaves this page where it is, so there is nothing to wait for.
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     setPageLoading(true)
     setShowWebGL(false)
     setShowTilePreview('')
@@ -204,6 +206,9 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
     // fires no onLoad - never hid it again.
     if (activeImage !== displaySrc) {
       setImageLoading(true)
+    } else if (showWebGL) {
+      // The 3D view leaves it on if it fails, or is closed before it has loaded.
+      setImageLoading(false)
     }
     if (showWebGL) {
       setShowWebGL(false)
@@ -285,7 +290,8 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
                 <PanoViewer assetID={assetID} files={files} />
               ) : null
             ) : (
-              <ErrorBoundary>
+              // Keyed so that an error goes away with the 3D view or asset that caused it.
+              <ErrorBoundary key={`${assetID}_${showWebGL}`}>
                 <GLTFViewer
                   show={showWebGL}
                   assetID={assetID}
@@ -323,7 +329,11 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
           <Similar slug={assetID} onClick={clickSimilar} />
         </div>
         <div ref={userRendersRef}>
-          {shouldLoadUserRenders ? <UserRenders assetID={assetID} /> : <div style={{ minHeight: '200px' }} />}
+          {shouldLoadUserRenders ? (
+            <UserRenders key={assetID} assetID={assetID} />
+          ) : (
+            <div style={{ minHeight: '200px' }} />
+          )}
         </div>
       </Page>
 

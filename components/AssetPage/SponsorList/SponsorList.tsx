@@ -39,7 +39,7 @@ const SponsorList = ({ assetID, sponsors, patron }) => {
         patron.sponsor_tokens &&
         !sponsors.includes(patron.uid) &&
         !Object.values(patron.sponsor_tokens).includes(assetID) && (
-        <AddSponsor assetID={assetID} patron={patron} />
+        <AddSponsor key={assetID} assetID={assetID} patron={patron} />
       )}
     </div>
   )
