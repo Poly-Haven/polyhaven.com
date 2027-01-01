@@ -35,7 +35,7 @@ import styles from './Download.module.scss'
 
 // Just to keep TS happy, these functions/objects exist in /public/download-js/download.js, which is loaded in _document.tsx
 declare const startDownload
-declare const UAParser
+declare const inMemoryDownload
 declare const downloadStatus
 
 const Download = ({ assetID, data, files, setPreview, patron, texelDensity, callback, vault, scheduleText }) => {
@@ -94,18 +94,12 @@ const Download = ({ assetID, data, files, setPreview, patron, texelDensity, call
 
   const isHDRI = data.type === 0
 
+  // Files are told apart by map and format, not md5: that changes with the resolution, which can be switched
+  // while maps are selected.
   function reducer(state, action) {
     const data = action.key
-    if (action.add) {
-      for (const f of state.files) {
-        if (data.md5 === f.md5) {
-          return { files: state.files }
-        }
-      }
-      return { files: [...state.files, data] }
-    } else {
-      return { files: state.files.filter((k) => k.md5 !== data.md5) }
-    }
+    const others = state.files.filter((f) => f.map !== data.map || f.fmt !== data.fmt)
+    return { files: action.add ? [...others, data] : others }
   }
 
   const selectMap = (key, add) => {
@@ -413,24 +407,18 @@ const Download = ({ assetID, data, files, setPreview, patron, texelDensity, call
       .then((resdata) => {
         console.log('Tracked download:', data)
       })
+      // The download itself is fine, so this is not something to bother the user with.
+      .catch((error) => console.error('Could not track download:', error))
   }
 
   const waitForDownloadCompletion = async (downloadFn: () => Promise<void>) => {
-    // Check if we're using service worker for downloads
-    const ua = UAParser()
-    const inMemoryDownload =
-      !navigator.serviceWorker ||
-      (ua.browser.name == 'Edge' && ua.engine.name == 'EdgeHTML') ||
-      (ua.browser.name == 'Safari' && parseInt(ua.browser.version) < 16)
+    const initialActiveCount = downloadStatus.activeCount
+    await downloadFn()
 
-    if (inMemoryDownload) {
-      // For in-memory downloads, the startDownload function already waits for completion
-      await downloadFn()
-    } else {
+    // For in-memory downloads, the startDownload function already waits for completion.
+    // Checked afterwards, because it falls back to those when the service worker can't start.
+    if (!inMemoryDownload) {
       // For service worker downloads, monitor the download status
-      const initialActiveCount = downloadStatus.activeCount
-      await downloadFn()
-
       // Wait for the download to start (activeCount to increase)
       let attempts = 0
       while (downloadStatus.activeCount <= initialActiveCount && attempts < 50) {
@@ -499,7 +487,7 @@ const Download = ({ assetID, data, files, setPreview, patron, texelDensity, call
       await waitForDownloadCompletion(async () => {
         await startDownload(name, dlFiles)
       })
-      await trackDownload()
+      trackDownload()
     } catch (error) {
       console.error('Download failed:', error)
       setDownloadError(error.message || 'Download failed, unknown error. Please contact us if this continues.')

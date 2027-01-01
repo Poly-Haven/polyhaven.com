@@ -331,7 +331,9 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
 
       <div className={`${styles.sidebar} ${hideSidebar ? styles.hiddenMobile : ''}`}>
         <div className={styles.info}>
+          {/* Keyed so that going to another asset starts over, instead of keeping the last one's ZIP selection */}
           <Download
+            key={assetID}
             assetID={assetID}
             data={data}
             files={files}

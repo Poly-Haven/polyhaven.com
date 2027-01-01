@@ -63,7 +63,6 @@ const DownloadMap = ({ name, res, fmt, type, data, trackDownload, selectMap }) =
               res={res}
               fmt={f}
               type={type}
-              data={data[f]}
               filesize={filesize(data[f].size).toString()}
               selectMap={selectMap}
             />

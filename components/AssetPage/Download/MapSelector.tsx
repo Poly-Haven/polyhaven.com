@@ -4,7 +4,7 @@ import { MdCheckBox, MdCheckBoxOutlineBlank } from 'react-icons/md'
 
 import styles from './DownloadOptions.module.scss'
 
-const MapSelector = ({ name, res, fmt, type, data, filesize, selectMap }) => {
+const MapSelector = ({ name, res, fmt, type, filesize, selectMap }) => {
   const [checked, setChecked] = useState(false)
   const storageKey = `assetPref_sel_${type}_${name}_${fmt}`
 
@@ -29,13 +29,13 @@ const MapSelector = ({ name, res, fmt, type, data, filesize, selectMap }) => {
     const storedValue = JSON.parse(localStorage.getItem(storageKey))
     const v = storedValue !== null ? storedValue : enabledByDefault.includes(storageKey)
     setChecked(v)
-    selectMap({ map: name, fmt, md5: data.md5 }, v)
+    selectMap({ map: name, fmt }, v)
   }, [])
 
   const toggle = (_) => {
     const v = !checked
     setChecked(v)
-    selectMap({ map: name, fmt, md5: data.md5 }, v)
+    selectMap({ map: name, fmt }, v)
     localStorage.setItem(storageKey, JSON.stringify(v))
   }
 

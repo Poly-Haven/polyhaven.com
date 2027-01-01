@@ -1,4 +1,5 @@
-const inMemoryDownload = (function () {
+// Also read by Download.tsx. Becomes true if the service worker turns out not to work.
+let inMemoryDownload = (function () {
     const ua = UAParser();
 
     // Test for actual service worker support and streaming
@@ -75,16 +76,32 @@ async function testDownload(name, files) {
     console.log('files:', JSON.stringify(files, null, 2));
 }
 
+// Browsers can refuse a service worker that they do support, for example because of privacy settings.
+async function getServiceWorker() {
+    const swreg = await navigator.serviceWorker.register('/download-sw.js', { scope: '/__download__/' });
+    for (let waited = 0; !swreg.active; waited += 100) {
+        if (waited >= 10000) {
+            throw new Error('service worker did not become active');
+        }
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    console.log('service worker ready');
+    return swreg;
+}
+
 async function startDownload(name, files) {
+    let swreg = null;
+    if (!inMemoryDownload) {
+        try {
+            swreg = await getServiceWorker();
+        } catch (error) {
+            console.error('Service worker unavailable, falling back to in memory download:', error);
+            inMemoryDownload = true;
+        }
+    }
     if (!inMemoryDownload) {
         console.log('using service worker for download...');
         try {
-            // prepare service worker
-            const swreg = await navigator.serviceWorker.register('/download-sw.js', { scope: '/__download__/' });
-            while (!swreg.active) {
-                await new Promise(resolve => setTimeout(resolve, 100));
-            }
-            console.log('service worker ready');
             // prepare virtual URL
             const url = window.location.origin
                 + '/__download__/'
@@ -180,7 +197,13 @@ async function startDownload(name, files) {
                 console.log('creating object URL...');
                 const url = URL.createObjectURL(blob);
                 console.log('starting download of ' + url + '...');
-                location.href = url;
+                // a link rather than location.href, which would save it under a random name
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = blob.name;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
                 setTimeout(() => {
                     console.log('revoking object URL...');
                     URL.revokeObjectURL(url);
