@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'next-i18next'
 import { MdHelp } from 'react-icons/md'
 
@@ -8,6 +9,8 @@ import styles from '../AssetPage.module.scss'
 
 const SponsorList = ({ assetID, sponsors, patron }) => {
   const { t } = useTranslation('asset')
+  // Keeps the confirmation on screen: the asset is in the token map as soon as it is sponsored.
+  const [justSponsored, setJustSponsored] = useState(false)
   let sponsorData = []
   sponsors = sponsors || [{ name: t('sponsored-by-none') }]
   for (const s of sponsors) {
@@ -38,8 +41,8 @@ const SponsorList = ({ assetID, sponsors, patron }) => {
       {patron.rewards?.length > 0 &&
         patron.sponsor_tokens &&
         !sponsors.includes(patron.uid) &&
-        !Object.values(patron.sponsor_tokens).includes(assetID) && (
-        <AddSponsor key={assetID} assetID={assetID} patron={patron} />
+        (justSponsored || !Object.values(patron.sponsor_tokens).includes(assetID)) && (
+        <AddSponsor assetID={assetID} patron={patron} onSponsored={() => setJustSponsored(true)} />
       )}
     </div>
   )

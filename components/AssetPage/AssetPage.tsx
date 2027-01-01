@@ -482,7 +482,7 @@ const AssetPage = ({ assetID, data, files, renders, postDownloadStats, vaultInfo
             </InfoItem>
 
             <div className={styles.spacer} />
-            <SponsorList assetID={assetID} sponsors={live.sponsors} patron={patron} />
+            <SponsorList key={assetID} assetID={assetID} sponsors={live.sponsors} patron={patron} />
             <div className={styles.spacer} />
 
             <div ref={widthRef} style={{ marginTop: '1rem' }}>

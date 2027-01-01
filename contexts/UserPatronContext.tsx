@@ -20,6 +20,7 @@ interface UserPatronContextType {
   uuid: string | null
   patron: PatronInfo
   earlyAccess: boolean
+  spendSponsorToken: (assetID: string) => void
 }
 
 const UserPatronContext = createContext<UserPatronContextType | undefined>(undefined)
@@ -61,12 +62,22 @@ export const UserPatronProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
   }, [user, uuid])
 
+  // Patron info is only fetched on page load, so a token spent since then has to be marked as spent here too.
+  const spendSponsorToken = (assetID: string) => {
+    setPatron((current) => {
+      const tokens = current.sponsor_tokens || {}
+      const unspent = Object.keys(tokens).find((t) => !tokens[t])
+      return unspent ? { ...current, sponsor_tokens: { ...tokens, [unspent]: assetID } } : current
+    })
+  }
+
   const value = {
     user,
     isLoading,
     uuid,
     patron,
     earlyAccess,
+    spendSponsorToken,
   }
 
   return <UserPatronContext.Provider value={value}>{children}</UserPatronContext.Provider>
