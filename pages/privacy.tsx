@@ -50,6 +50,14 @@ const PrivacyPage = () => {
           codes from your authenticator app.
         </p>
         <p>
+          <strong>Your profile picture, name and link:</strong> Published authors and our team can add a picture to
+          their account, and authors a link too. These are public: we show them with your assets and on our sites, and
+          pass your name and picture on to the Poly Haven apps you sign in to. If you're an author, we review changes
+          first, and until then only you and our reviewers can see them. We remove hidden information like the location
+          from pictures. A picture you remove is deleted right away, and one you replace after 30 days, though browsers
+          and caches can keep a copy for longer.
+        </p>
+        <p>
           <strong>Signing in with Patreon, Discord or Google:</strong> We receive your name, email address and account
           ID from them, and store the ID so that we recognize you next time. We don't keep any access to those accounts,
           and can't post or do anything else with them. We only use what Google tells us to sign you in and to create
@@ -75,7 +83,8 @@ const PrivacyPage = () => {
           <strong>Deleting your account:</strong> You can do this yourself on your{' '}
           <a href="https://id.polyhaven.com/account">Poly Haven account</a>. We wait 14 days in case you change your
           mind, and then remove your email address, name, password, passkeys and linked accounts. Encrypted backups are
-          gone within 90 days after that.
+          gone within 90 days after that. If you're a published author, your name stays with your assets. Your picture
+          and link are removed.
         </p>
 
         <h2 id="patrons">Patreon Supporters</h2>
